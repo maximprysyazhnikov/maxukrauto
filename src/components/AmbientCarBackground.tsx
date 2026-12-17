@@ -15,7 +15,7 @@ interface WheelConfig {
 }
 
 interface VehicleSilhouette {
-  id: 'three-quarter-low' | 'three-quarter-high' | 'sport-coupe';
+  id: 'sport-coupe' | 'three-quarter-high';
   groundY: number;
   roadAngle?: number;
   roadPivotX?: number;
@@ -35,63 +35,7 @@ interface VehicleSilhouette {
 }
 
 const VEHICLE_SILHOUETTES: VehicleSilhouette[] = [
-  // 1. Low-Angle Front 3/4 Dynamic View (from reference)
-  {
-    id: 'three-quarter-low',
-    groundY: 312,
-    roadAngle: -6.5,
-    roadPivotX: 602,
-    showReflection: false,
-    bodyPath: `M 142 176
-       C 172 156, 232 146, 304 142
-       C 352 110, 404 94, 486 92
-       C 582 90, 668 98, 728 110
-       C 786 126, 838 156, 868 188
-       C 876 206, 876 230, 870 250
-       L 864 256
-       C 862 214, 850 198, 834 198
-       C 816 198, 804 216, 802 262
-       L 648 278
-       C 644 220, 622 204, 594 206
-       C 566 208, 548 228, 546 292
-       L 462 302
-       C 352 308, 214 304, 146 276
-       C 128 258, 126 226, 134 198 Z`,
-    highlightPath: `M 304 142
-       C 354 111, 406 95, 486 93
-       C 582 91, 668 99, 728 110
-       C 786 126, 838 156, 868 188`,
-    glassPath: `M 302 144
-       C 348 114, 398 101, 476 100
-       L 622 100
-       C 634 116, 624 142, 608 162
-       C 502 154, 386 150, 302 144 Z`,
-    secondaryGlassPath: `M 642 150
-       C 656 116, 686 106, 732 112
-       C 780 122, 822 148, 842 174
-       C 768 172, 688 162, 642 150 Z`,
-    pillarPaths: ['M 632 104 L 622 156'],
-    shoulderPath: `M 164 176
-       C 278 168, 434 170, 566 176
-       M 644 176
-       C 716 176, 782 178, 832 186`,
-    rockerPath: `M 176 194
-       C 236 188, 314 192, 358 202
-       C 346 228, 308 244, 242 244
-       C 188 242, 168 220, 176 194 Z
-       M 656 266
-       L 794 252`,
-    headlightPaths: [
-      'M 382 194 C 424 186, 488 184, 536 186 C 524 206, 486 216, 422 214 C 394 212, 382 204, 382 194 Z',
-      'M 140 184 C 152 178, 162 186, 156 206 C 144 210, 134 200, 140 184 Z',
-    ],
-    wheels: [
-      { cx: 596, cy: 266, tireR: 54, rimR: 39, squashX: 0.68, tiltDeg: -4 },
-      { cx: 834, cy: 244, tireR: 44, rimR: 31, squashX: 0.62, tiltDeg: -3 },
-    ],
-  },
-
-  // 3. Long-Hood Sport Coupe (side profile from reference)
+  // 1. Long-Hood Sport Coupe (side profile from reference)
   {
     id: 'sport-coupe',
     groundY: 289,
@@ -191,7 +135,7 @@ export const AmbientCarBackground: React.FC<AmbientCarBackgroundProps> = ({ them
   const [cycleIndex, setCycleIndex] = useState(0);
 
   const vehicle = VEHICLE_SILHOUETTES[cycleIndex % VEHICLE_SILHOUETTES.length];
-  const mirrorDirection = cycleIndex % 2 === 1;
+  const mirrorDirection = (cycleIndex + Math.floor(cycleIndex / VEHICLE_SILHOUETTES.length)) % 2 === 1;
 
   // Cohesive, laconic dual-theme palette anchored to MAXUKRAUTO Cobalt/Cyan
   const accent = isDark ? '#22D3EE' : '#0284C7';

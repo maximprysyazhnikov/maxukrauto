@@ -228,11 +228,13 @@ export const AmbientCarBackground: React.FC<AmbientCarBackgroundProps> = ({ them
           }
         }}
         className={`ambient-car-cycle absolute inset-x-0 flex items-center justify-center ${
-          mirrorDirection ? 'top-[33%] sm:top-[28%]' : 'top-[45%] sm:top-[40%]'
+          mirrorDirection
+            ? 'top-[33%] sm:top-[28%] [@media(max-height:520px)]:top-[14%]'
+            : 'top-[45%] sm:top-[40%] [@media(max-height:520px)]:top-[20%]'
         }`}
       >
         <div
-          className={`w-[122vw] max-w-[1060px] min-w-[440px] sm:w-[88vw] ${
+          className={`w-[122vw] max-w-[1060px] min-w-[440px] sm:w-[88vw] [@media(max-height:520px)]:w-[min(78vw,calc(72vh*2.27))] [@media(max-height:520px)]:min-w-0 ${
             mirrorDirection ? '-scale-x-100' : ''
           }`}
         >

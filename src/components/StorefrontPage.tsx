@@ -131,11 +131,11 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
         />
 
         <main>
-        {/* 1. Hero Section (2-column items-stretch split; visual centerpiece first on mobile) */}
-        <section className="mx-auto max-w-[1280px] px-4 pt-3 pb-7 sm:px-6 sm:pt-8 sm:pb-10 lg:px-8 lg:pt-12">
-          <div className="grid grid-cols-1 items-stretch gap-3.5 sm:gap-8 lg:grid-cols-12">
-            <div className="order-2 lg:order-1 lg:col-span-6 flex flex-col justify-center py-0.5 sm:py-2">
-              <div className="hidden sm:block text-xs font-medium text-zinc-500 dark:text-slate-400">
+        {/* 1. Hero Section (2-column items-stretch split; visual centerpiece first on portrait mobile, side-by-side in landscape) */}
+        <section className="mx-auto max-w-[1280px] px-4 pt-3 pb-7 sm:px-6 sm:pt-8 sm:pb-10 lg:px-8 lg:pt-12 [@media(max-height:520px)]:pt-2 [@media(max-height:520px)]:pb-5">
+          <div className="grid grid-cols-1 items-stretch gap-3.5 sm:gap-8 lg:grid-cols-12 [@media(max-height:520px)_and_(min-width:540px)]:grid-cols-12 [@media(max-height:520px)_and_(min-width:540px)]:gap-4">
+            <div className="order-2 lg:order-1 lg:col-span-6 [@media(max-height:520px)_and_(min-width:540px)]:order-1 [@media(max-height:520px)_and_(min-width:540px)]:col-span-6 flex flex-col justify-center py-0.5 sm:py-2 [@media(max-height:520px)]:py-0">
+              <div className="hidden sm:block [@media(max-height:520px)]:hidden text-xs font-medium text-zinc-500 dark:text-slate-400">
                 <span>{content.footerCity}</span>
                 <span aria-hidden="true"> · </span>
                 <span>{content.footerPhone}</span>
@@ -143,28 +143,28 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
                 <span>{content.footerTagline}</span>
               </div>
 
-              <h1 className="mt-0.5 sm:mt-4 font-display text-[25px] min-[400px]:text-[28px] sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-950 dark:text-white leading-[1.1] text-balance">
+              <h1 className="mt-0.5 sm:mt-4 [@media(max-height:520px)]:mt-0 font-display text-[25px] min-[400px]:text-[28px] sm:text-4xl lg:text-5xl [@media(max-height:520px)]:text-[22px] font-extrabold tracking-tight text-zinc-950 dark:text-white leading-[1.1] text-balance">
                 {content.heroTitle}
               </h1>
 
-              <p className="mt-2 sm:mt-5 max-w-xl text-[13px] sm:text-base lg:text-lg leading-snug sm:leading-relaxed text-zinc-600 dark:text-slate-300 line-clamp-3 sm:line-clamp-none">
+              <p className="mt-2 sm:mt-5 [@media(max-height:520px)]:mt-1.5 max-w-xl text-[13px] sm:text-base lg:text-lg [@media(max-height:520px)]:text-xs leading-snug sm:leading-relaxed [@media(max-height:520px)]:leading-snug text-zinc-600 dark:text-slate-300 line-clamp-3 sm:line-clamp-none [@media(max-height:520px)]:line-clamp-2">
                 {content.heroSubtitle}
               </p>
 
-              <div className="mt-3.5 sm:mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              <div className="mt-3.5 sm:mt-8 [@media(max-height:520px)]:mt-2.5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3 [@media(max-height:520px)]:flex [@media(max-height:520px)]:flex-wrap [@media(max-height:520px)]:gap-1.5">
                 <a
                   href="#catalog"
-                  className="order-1 col-span-2 sm:col-span-1 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-2.5 sm:py-3 text-sm font-semibold text-white transition-colors whitespace-nowrap"
+                  className="order-1 col-span-2 sm:col-span-1 inline-flex min-h-[44px] [@media(max-height:520px)]:min-h-[36px] items-center justify-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-2.5 sm:py-3 [@media(max-height:520px)]:px-3.5 [@media(max-height:520px)]:py-1.5 text-sm [@media(max-height:520px)]:text-xs font-semibold text-white transition-colors whitespace-nowrap"
                 >
                   <span>{content.heroPrimaryCta}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 [@media(max-height:520px)]:h-3.5 [@media(max-height:520px)]:w-3.5" aria-hidden="true" />
                 </a>
                 <a
                   href={formatUsTelHref(content.footerPhone)}
                   aria-label={`Call ${formatUsPhoneLabel(content.footerPhone)}`}
-                  className="order-2 sm:order-3 inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-lg bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+                  className="order-2 sm:order-3 inline-flex min-h-[44px] [@media(max-height:520px)]:min-h-[36px] items-center justify-center gap-1.5 sm:gap-2 rounded-lg bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white px-3 sm:px-4 py-2.5 sm:py-3 [@media(max-height:520px)]:px-3 [@media(max-height:520px)]:py-1.5 text-xs font-semibold sm:text-sm [@media(max-height:520px)]:text-xs transition-colors whitespace-nowrap"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-blue-400 dark:text-blue-700" aria-hidden="true" />
+                  <Phone className="h-4 w-4 [@media(max-height:520px)]:h-3.5 [@media(max-height:520px)]:w-3.5 shrink-0 text-blue-400 dark:text-blue-700" aria-hidden="true" />
                   <span className="font-mono tabular-nums">{formatUsPhoneLabel(content.footerPhone)}</span>
                 </a>
                 <a
@@ -172,23 +172,23 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open Instagram ${content.footerInstagram}`}
-                  className="order-3 sm:order-4 inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-lg border border-zinc-300 bg-white text-zinc-900 hover:border-zinc-400 hover:bg-zinc-50 dark:border-slate-700 dark:bg-[#0D1424] dark:text-slate-100 dark:hover:border-blue-500 dark:hover:bg-[#131D33] px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+                  className="order-3 sm:order-4 inline-flex min-h-[44px] [@media(max-height:520px)]:min-h-[36px] items-center justify-center gap-1.5 sm:gap-2 rounded-lg border border-zinc-300 bg-white text-zinc-900 hover:border-zinc-400 hover:bg-zinc-50 dark:border-slate-700 dark:bg-[#0D1424] dark:text-slate-100 dark:hover:border-blue-500 dark:hover:bg-[#131D33] px-3 sm:px-4 py-2.5 sm:py-3 [@media(max-height:520px)]:px-3 [@media(max-height:520px)]:py-1.5 text-xs sm:text-sm [@media(max-height:520px)]:text-xs font-semibold transition-colors whitespace-nowrap"
                 >
-                  <Instagram className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+                  <Instagram className="h-4 w-4 [@media(max-height:520px)]:h-3.5 [@media(max-height:520px)]:w-3.5 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
                   <span>Instagram</span>
                 </a>
                 <a
                   href="#custom-calculator"
-                  className="order-4 sm:order-2 col-span-2 sm:col-span-1 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white text-zinc-900 hover:border-zinc-400 hover:bg-zinc-50 dark:border-slate-700 dark:bg-[#0D1424] dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-[#131D33] px-5 py-2.5 sm:py-3 text-sm font-semibold transition-colors whitespace-nowrap"
+                  className="order-4 sm:order-2 col-span-2 sm:col-span-1 inline-flex min-h-[44px] [@media(max-height:520px)]:min-h-[36px] items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white text-zinc-900 hover:border-zinc-400 hover:bg-zinc-50 dark:border-slate-700 dark:bg-[#0D1424] dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-[#131D33] px-5 py-2.5 sm:py-3 [@media(max-height:520px)]:px-3.5 [@media(max-height:520px)]:py-1.5 text-sm [@media(max-height:520px)]:text-xs font-semibold transition-colors whitespace-nowrap"
                 >
                   {content.heroSecondaryCta}
                 </a>
               </div>
             </div>
 
-            <div className="order-1 lg:order-2 lg:col-span-6">
+            <div className="order-1 lg:order-2 lg:col-span-6 [@media(max-height:520px)_and_(min-width:540px)]:order-2 [@media(max-height:520px)_and_(min-width:540px)]:col-span-6">
               {content.heroMediaMode === 'video' && content.heroVideoUrl && !heroVideoError ? (
-                <div className="h-full min-h-[205px] sm:min-h-[340px] overflow-hidden rounded-2xl border border-zinc-300 dark:border-slate-800 bg-[#0B111E]">
+                <div className="h-full min-h-[205px] sm:min-h-[340px] [@media(max-height:520px)]:min-h-[205px] overflow-hidden rounded-2xl border border-zinc-300 dark:border-slate-800 bg-[#0B111E]">
                   <video
                     src={content.heroVideoUrl}
                     autoPlay
@@ -200,7 +200,7 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
                   />
                 </div>
               ) : content.heroMediaMode === 'image' && content.heroImage && !heroImgError ? (
-                <div className="h-full min-h-[205px] sm:min-h-[340px] overflow-hidden rounded-2xl border border-zinc-200 dark:border-slate-800 bg-zinc-200 dark:bg-[#0B111E]">
+                <div className="h-full min-h-[205px] sm:min-h-[340px] [@media(max-height:520px)]:min-h-[205px] overflow-hidden rounded-2xl border border-zinc-200 dark:border-slate-800 bg-zinc-200 dark:bg-[#0B111E]">
                   <img
                     src={content.heroImage}
                     alt={`${content.brandName} mobile auto repair service van in ${content.footerCity}`}
@@ -222,25 +222,14 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
             </div>
           </div>
 
-          {/* 2. Four Key Advantages Strip (transparent over ambient background) */}
-          <div className="mt-8 sm:mt-10 grid grid-cols-1 overflow-hidden rounded-2xl border border-zinc-900/12 bg-transparent dark:border-white/12 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 2. Four Key Advantages Strip (borderless & transparent over ambient background) */}
+          <div className="mt-8 sm:mt-10 [@media(max-height:520px)]:mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-8 [@media(max-height:520px)]:grid-cols-2 [@media(max-height:520px)]:gap-4">
             {content.advantages.map((adv, idx) => (
-              <div
-                key={idx}
-                className={`bg-transparent p-5 sm:p-6 ${
-                  idx < 3 ? 'border-b border-zinc-900/10 dark:border-white/10 lg:border-b-0' : ''
-                } ${
-                  idx === 2 ? 'sm:border-b-0' : ''
-                } ${
-                  idx % 2 === 0 ? 'sm:border-r sm:border-zinc-900/10 dark:sm:border-white/10' : ''
-                } ${
-                  idx < 3 ? 'lg:border-r lg:border-zinc-900/10 dark:lg:border-white/10' : ''
-                }`}
-              >
+              <div key={idx} className="bg-transparent py-2 sm:py-3 [@media(max-height:520px)]:py-1">
                 <div className="font-mono text-xs font-medium text-blue-700 dark:text-blue-400 tabular-nums">
                   0{idx + 1}
                 </div>
-                <h2 className="mt-2 font-display text-base font-bold text-zinc-950 dark:text-white">
+                <h2 className="mt-2 [@media(max-height:520px)]:mt-1 font-display text-base font-bold text-zinc-950 dark:text-white">
                   {adv.title}
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-zinc-700 dark:text-slate-300">

@@ -149,7 +149,7 @@ export const HeroBrandShowcase: React.FC<HeroBrandShowcaseProps> = ({
       const rect = container.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = Math.max(240, rect.width);
-      height = Math.max(180, rect.height);
+      height = Math.max(145, rect.height);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -181,7 +181,7 @@ export const HeroBrandShowcase: React.FC<HeroBrandShowcaseProps> = ({
 
       const g1x = width * 0.5 + gearShiftX;
       const g1y = height * 0.46 + gearShiftY;
-      const g1PitchR = Math.min(width, height) * (width < 520 ? 0.28 : 0.25);
+      const g1PitchR = Math.min(width, height) * (width < 520 ? 0.25 : 0.225);
       const toothModule = (g1PitchR * 2) / n1;
       const theta1 = time * 0.48;
 
@@ -328,7 +328,7 @@ export const HeroBrandShowcase: React.FC<HeroBrandShowcaseProps> = ({
       onTouchStart={handleTouchMove}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleMouseLeave}
-      className="relative flex h-full min-h-[205px] sm:min-h-[320px] lg:min-h-[360px] flex-col justify-between overflow-hidden rounded-2xl border border-zinc-900/12 bg-transparent text-zinc-900 dark:border-white/12 dark:bg-transparent dark:text-white p-3.5 sm:p-8 select-none transition-colors"
+      className="relative flex h-full min-h-[205px] sm:min-h-[320px] lg:min-h-[360px] [@media(max-height:520px)]:min-h-[205px] flex-col justify-between overflow-hidden bg-transparent text-zinc-900 dark:bg-transparent dark:text-white p-2 sm:p-6 [@media(max-height:520px)]:p-2 select-none transition-colors"
     >
       {/* Transparent canvas rendering only synchronized rotating gears */}
       <canvas
@@ -338,7 +338,7 @@ export const HeroBrandShowcase: React.FC<HeroBrandShowcaseProps> = ({
       />
 
       {/* Top Bar */}
-      <div className="relative z-10 flex items-center justify-between gap-3 border-b border-zinc-900/10 dark:border-white/10 pb-2 sm:pb-3.5 text-[11px] sm:text-xs text-zinc-700 dark:text-slate-300">
+      <div className="relative z-10 flex items-center justify-between gap-3 pb-2 sm:pb-3.5 [@media(max-height:520px)]:pb-1 text-[11px] sm:text-xs text-zinc-700 dark:text-slate-300">
         <span className="truncate font-medium tracking-wide text-zinc-900 dark:text-slate-100">
           {content.footerCity} · Mobile Bay
         </span>
@@ -349,13 +349,13 @@ export const HeroBrandShowcase: React.FC<HeroBrandShowcaseProps> = ({
 
       {/* 3D Parallax Metallic Wordmark Centerpiece */}
       <div
-        className="relative z-10 my-auto flex flex-col items-center justify-center py-2.5 sm:py-8 text-center transition-transform duration-150 ease-out"
+        className="relative z-10 my-auto flex flex-col items-center justify-center py-2.5 sm:py-8 [@media(max-height:520px)]:py-1.5 text-center transition-transform duration-150 ease-out"
         style={{
           transform: `perspective(950px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateZ(16px)`,
         }}
       >
         <div
-          className={`font-display text-[30px] min-[400px]:text-4xl sm:text-5xl font-extrabold tracking-tight leading-none ${
+          className={`font-display text-[30px] min-[400px]:text-4xl sm:text-5xl [@media(max-height:520px)]:text-[26px] font-extrabold tracking-tight leading-none ${
             isDark
               ? 'drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)]'
               : 'drop-shadow-[0_4px_14px_rgba(255,255,255,0.85)]'
@@ -366,7 +366,7 @@ export const HeroBrandShowcase: React.FC<HeroBrandShowcaseProps> = ({
           <span className={isDark ? 'chrome-text-sweep' : 'gunmetal-text-sweep'}>AUTO</span>
         </div>
 
-        <div className="mt-2 sm:mt-3.5 flex items-center gap-2 sm:gap-3 text-[10px] sm:text-xs font-bold tracking-[0.22em] sm:tracking-[0.26em] text-blue-700 dark:text-blue-400">
+        <div className="mt-2 sm:mt-3.5 [@media(max-height:520px)]:mt-1.5 flex items-center gap-2 sm:gap-3 text-[10px] sm:text-xs font-bold tracking-[0.22em] sm:tracking-[0.26em] text-blue-700 dark:text-blue-400">
           <span
             className="h-px w-5 sm:w-8 bg-gradient-to-r from-transparent to-blue-700 dark:to-blue-400"
             aria-hidden="true"
@@ -384,14 +384,14 @@ export const HeroBrandShowcase: React.FC<HeroBrandShowcaseProps> = ({
       </div>
 
       {/* Interactive Specialty Quick-Jump Bar */}
-      <div className="relative z-10 border-t border-zinc-900/10 dark:border-white/10 pt-2.5 sm:pt-4">
-        <div className="mb-1.5 sm:mb-2.5 hidden sm:flex items-center justify-between gap-2 text-[11px] text-zinc-600 dark:text-slate-400">
+      <div className="relative z-10 pt-2.5 sm:pt-4 [@media(max-height:520px)]:pt-1.5 [@media(max-height:520px)]:pr-12">
+        <div className="mb-1.5 sm:mb-2.5 hidden sm:flex [@media(max-height:520px)]:hidden items-center justify-between gap-2 text-[11px] text-zinc-600 dark:text-slate-400">
           <span className="truncate">Full Service At Your Location</span>
           <span className="shrink-0 text-zinc-800 dark:text-slate-300">
             {hoveredSpec ? hoveredSpec.label : 'Select specialty'}
           </span>
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1.5 [@media(max-height:520px)]:gap-1">
           {SPECIALTIES.map((sp) => (
             <button
               key={sp.category}
@@ -399,7 +399,7 @@ export const HeroBrandShowcase: React.FC<HeroBrandShowcaseProps> = ({
               onMouseEnter={() => setHoveredSpec(sp)}
               onMouseLeave={() => setHoveredSpec(null)}
               onClick={() => onSelectSpecialty(sp.category)}
-              className="inline-flex min-h-[32px] sm:min-h-[36px] items-center gap-1 rounded-md border border-zinc-300 bg-white/85 px-2 sm:px-2.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium text-zinc-900 backdrop-blur-sm transition-colors hover:border-blue-600 hover:bg-blue-700 hover:text-white dark:border-white/15 dark:bg-slate-950/75 dark:text-slate-100 dark:hover:border-blue-400/80 dark:hover:bg-blue-600/35 dark:hover:text-white cursor-pointer whitespace-nowrap"
+              className="inline-flex min-h-[32px] sm:min-h-[36px] [@media(max-height:520px)]:min-h-[28px] items-center gap-1 rounded-md border border-zinc-300 bg-white/85 px-2 sm:px-2.5 [@media(max-height:520px)]:px-2 py-1 sm:py-1.5 [@media(max-height:520px)]:py-0.5 text-[11px] sm:text-xs [@media(max-height:520px)]:text-[11px] font-medium text-zinc-900 backdrop-blur-sm transition-colors hover:border-blue-600 hover:bg-blue-700 hover:text-white dark:border-white/15 dark:bg-slate-950/75 dark:text-slate-100 dark:hover:border-blue-400/80 dark:hover:bg-blue-600/35 dark:hover:text-white cursor-pointer whitespace-nowrap"
             >
               <span>{sp.label}</span>
               <ArrowUpRight className="h-3 w-3 text-blue-600 dark:text-blue-400 group-hover:text-current" aria-hidden="true" />

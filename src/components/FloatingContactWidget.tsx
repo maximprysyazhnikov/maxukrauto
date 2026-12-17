@@ -91,14 +91,14 @@ export const FloatingContactWidget: React.FC<FloatingContactWidgetProps> = ({ co
   return (
     <div
       ref={wrapperRef}
-      className="fixed right-3.5 bottom-4 sm:right-6 sm:bottom-6 z-40 flex flex-col items-end gap-3"
+      className="fixed right-3.5 bottom-4 sm:right-6 sm:bottom-6 [@media(max-height:520px)]:right-3 [@media(max-height:520px)]:bottom-2.5 z-40 flex flex-col items-end gap-2 sm:gap-3"
     >
       {/* Interactive Choice / Quick Request Popover */}
       {view !== 'closed' && (
         <div
           role="dialog"
           aria-label="Contact options"
-          className="w-[calc(100vw-1.75rem)] max-w-[330px] overflow-hidden rounded-2xl border border-zinc-200 bg-white/95 text-zinc-900 shadow-2xl backdrop-blur-md dark:border-slate-700/80 dark:bg-[#0D1424]/95 dark:text-slate-100"
+          className="w-[calc(100vw-1.75rem)] max-w-[330px] max-h-[calc(100dvh-4.5rem)] overflow-y-auto rounded-2xl border border-zinc-200 bg-white/95 text-zinc-900 shadow-2xl backdrop-blur-md dark:border-slate-700/80 dark:bg-[#0D1424]/95 dark:text-slate-100"
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-zinc-100 px-4 py-3 dark:border-slate-800">
@@ -278,7 +278,7 @@ export const FloatingContactWidget: React.FC<FloatingContactWidgetProps> = ({ co
         onClick={toggleOpen}
         aria-expanded={view !== 'closed'}
         aria-label={view !== 'closed' ? 'Close phone menu' : 'Call or leave a request'}
-        className="group relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-blue-700 text-white shadow-xl shadow-blue-950/30 ring-2 ring-white/80 hover:bg-blue-800 dark:bg-blue-600 dark:ring-slate-900/90 dark:hover:bg-blue-500 transition-transform active:scale-95 cursor-pointer"
+        className="group relative inline-flex h-14 w-14 [@media(max-height:520px)]:h-11 [@media(max-height:520px)]:w-11 items-center justify-center rounded-full bg-blue-700 text-white shadow-xl shadow-blue-950/30 ring-2 ring-white/80 hover:bg-blue-800 dark:bg-blue-600 dark:ring-slate-900/90 dark:hover:bg-blue-500 transition-transform active:scale-95 cursor-pointer"
       >
         {view === 'closed' && (
           <span
@@ -287,9 +287,9 @@ export const FloatingContactWidget: React.FC<FloatingContactWidgetProps> = ({ co
           />
         )}
         {view !== 'closed' ? (
-          <X className="relative h-6 w-6" aria-hidden="true" />
+          <X className="relative h-6 w-6 [@media(max-height:520px)]:h-5 [@media(max-height:520px)]:w-5" aria-hidden="true" />
         ) : (
-          <Phone className="phone-vibrate-icon relative h-6 w-6" aria-hidden="true" />
+          <Phone className="phone-vibrate-icon relative h-6 w-6 [@media(max-height:520px)]:h-5 [@media(max-height:520px)]:w-5" aria-hidden="true" />
         )}
       </button>
     </div>

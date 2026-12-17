@@ -12,6 +12,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     'Certified mobile diagnostics, brakes, suspension, starters, alternators, A/C, and electrical repair across Exton, PA. Browse estimated service ranges or request a custom driveway dispatch without waiting on a tow truck.',
   heroPrimaryCta: 'Explore Parts & Services',
   heroSecondaryCta: 'Estimate Custom Job',
+  heroMediaMode: 'showcase',
+  heroVideoUrl: '',
   heroImage: '/src/assets/images/hero_mobile_mechanic_1797469821010.jpg',
   advantages: [
     {

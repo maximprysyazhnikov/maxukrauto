@@ -52,6 +52,8 @@ export interface SiteContent {
   heroSubtitle: string;
   heroPrimaryCta: string;
   heroSecondaryCta: string;
+  heroMediaMode?: 'showcase' | 'video' | 'image';
+  heroVideoUrl?: string;
   heroImage: string;
   advantages: AdvantageFact[];
   catalogTitle: string;

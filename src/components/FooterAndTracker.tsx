@@ -55,7 +55,10 @@ export const FooterAndTracker: React.FC<FooterAndTrackerProps> = ({ content }) =
   };
 
   return (
-    <footer id="track-order" className="border-t border-zinc-200 bg-[#111318] text-zinc-200">
+    <footer
+      id="track-order"
+      className="border-t border-zinc-200 bg-[#111318] dark:border-slate-800/80 dark:bg-[#05080F] text-zinc-200 transition-colors"
+    >
       <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left: Brand & Contact Info */}

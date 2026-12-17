@@ -1,18 +1,25 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, Instagram, Phone, Search, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowRight, Instagram, Phone, Search, ShieldCheck } from 'lucide-react';
 import type { CartItem, Product, SiteContent } from '../types';
 import { formatInstagramHref, formatUsPhoneLabel, formatUsTelHref } from '../utils/contactLinks';
 import { Navbar } from './Navbar';
+import { AmbientCarBackground } from './AmbientCarBackground';
+import { HeroBrandShowcase } from './HeroBrandShowcase';
 import { ProductModal } from './ProductModal';
 import { CustomCalculator } from './CustomCalculator';
 import { CartDrawer } from './CartDrawer';
 import { FooterAndTracker } from './FooterAndTracker';
+import { FloatingContactWidget } from './FloatingContactWidget';
+
+import type { SiteTheme } from '../App';
 
 interface StorefrontPageProps {
   content: SiteContent;
   products: Product[];
   calculatorServices: { id: string; label: string }[];
   calculatorTiers: { id: string; label: string }[];
+  theme: SiteTheme;
+  onToggleTheme: () => void;
 }
 
 export const StorefrontPage: React.FC<StorefrontPageProps> = ({
@@ -20,12 +27,15 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
   products,
   calculatorServices,
   calculatorTiers,
+  theme,
+  onToggleTheme,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
   const [cartOpen, setCartOpen] = useState<boolean>(false);
   const [heroImgError, setHeroImgError] = useState<boolean>(false);
+  const [heroVideoError, setHeroVideoError] = useState<boolean>(false);
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = window.localStorage.getItem('maxukrauto_cart');
@@ -105,15 +115,27 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
-    <div id="top" className="min-h-screen bg-[#F7F6F2] text-zinc-900">
-      <Navbar content={content} cartCount={cartCount} onOpenCart={() => setCartOpen(true)} />
+    <div
+      id="top"
+      className="relative min-h-screen bg-[#F7F6F2] text-zinc-900 dark:bg-[#070B14] dark:text-slate-100 transition-colors"
+    >
+      <AmbientCarBackground theme={theme} />
 
-      <main>
-        {/* 1. Hero Section (2-column items-stretch split) */}
-        <section className="mx-auto max-w-[1280px] px-4 pt-8 pb-10 sm:px-6 lg:px-8 lg:pt-12">
-          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6 flex flex-col justify-center py-2">
-              <div className="text-xs font-medium text-zinc-500">
+      <div className="relative z-10">
+        <Navbar
+          content={content}
+          cartCount={cartCount}
+          onOpenCart={() => setCartOpen(true)}
+          theme={theme}
+          onToggleTheme={onToggleTheme}
+        />
+
+        <main>
+        {/* 1. Hero Section (2-column items-stretch split; visual centerpiece first on mobile) */}
+        <section className="mx-auto max-w-[1280px] px-4 pt-3 pb-7 sm:px-6 sm:pt-8 sm:pb-10 lg:px-8 lg:pt-12">
+          <div className="grid grid-cols-1 items-stretch gap-3.5 sm:gap-8 lg:grid-cols-12">
+            <div className="order-2 lg:order-1 lg:col-span-6 flex flex-col justify-center py-0.5 sm:py-2">
+              <div className="hidden sm:block text-xs font-medium text-zinc-500 dark:text-slate-400">
                 <span>{content.footerCity}</span>
                 <span aria-hidden="true"> · </span>
                 <span>{content.footerPhone}</span>
@@ -121,34 +143,28 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
                 <span>{content.footerTagline}</span>
               </div>
 
-              <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-zinc-950 sm:text-5xl leading-[1.08] text-balance">
+              <h1 className="mt-0.5 sm:mt-4 font-display text-[25px] min-[400px]:text-[28px] sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-950 dark:text-white leading-[1.1] text-balance">
                 {content.heroTitle}
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg">
+              <p className="mt-2 sm:mt-5 max-w-xl text-[13px] sm:text-base lg:text-lg leading-snug sm:leading-relaxed text-zinc-600 dark:text-slate-300 line-clamp-3 sm:line-clamp-none">
                 {content.heroSubtitle}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-3.5 sm:mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <a
                   href="#catalog"
-                  className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800 whitespace-nowrap"
+                  className="order-1 col-span-2 sm:col-span-1 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-2.5 sm:py-3 text-sm font-semibold text-white transition-colors whitespace-nowrap"
                 >
                   <span>{content.heroPrimaryCta}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
-                  href="#custom-calculator"
-                  className="inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-900 transition-colors hover:border-zinc-400 hover:bg-zinc-50 whitespace-nowrap"
-                >
-                  {content.heroSecondaryCta}
-                </a>
-                <a
                   href={formatUsTelHref(content.footerPhone)}
                   aria-label={`Call ${formatUsPhoneLabel(content.footerPhone)}`}
-                  className="inline-flex items-center gap-2 rounded-lg border border-zinc-900 bg-zinc-900 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 whitespace-nowrap"
+                  className="order-2 sm:order-3 inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-lg bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
                 >
-                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  <Phone className="h-4 w-4 shrink-0 text-blue-400 dark:text-blue-700" aria-hidden="true" />
                   <span className="font-mono tabular-nums">{formatUsPhoneLabel(content.footerPhone)}</span>
                 </a>
                 <a
@@ -156,17 +172,35 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open Instagram ${content.footerInstagram}`}
-                  className="inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-3 text-sm font-semibold text-zinc-900 transition-colors hover:border-zinc-400 hover:bg-zinc-50 whitespace-nowrap"
+                  className="order-3 sm:order-4 inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-lg border border-zinc-300 bg-white text-zinc-900 hover:border-zinc-400 hover:bg-zinc-50 dark:border-slate-700 dark:bg-[#0D1424] dark:text-slate-100 dark:hover:border-blue-500 dark:hover:bg-[#131D33] px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
                 >
-                  <Instagram className="h-4 w-4 text-blue-700" aria-hidden="true" />
+                  <Instagram className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
                   <span>Instagram</span>
+                </a>
+                <a
+                  href="#custom-calculator"
+                  className="order-4 sm:order-2 col-span-2 sm:col-span-1 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white text-zinc-900 hover:border-zinc-400 hover:bg-zinc-50 dark:border-slate-700 dark:bg-[#0D1424] dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-[#131D33] px-5 py-2.5 sm:py-3 text-sm font-semibold transition-colors whitespace-nowrap"
+                >
+                  {content.heroSecondaryCta}
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="h-full min-h-[300px] overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200">
-                {!heroImgError && content.heroImage ? (
+            <div className="order-1 lg:order-2 lg:col-span-6">
+              {content.heroMediaMode === 'video' && content.heroVideoUrl && !heroVideoError ? (
+                <div className="h-full min-h-[205px] sm:min-h-[340px] overflow-hidden rounded-2xl border border-zinc-300 dark:border-slate-800 bg-[#0B111E]">
+                  <video
+                    src={content.heroVideoUrl}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    onError={() => setHeroVideoError(true)}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              ) : content.heroMediaMode === 'image' && content.heroImage && !heroImgError ? (
+                <div className="h-full min-h-[205px] sm:min-h-[340px] overflow-hidden rounded-2xl border border-zinc-200 dark:border-slate-800 bg-zinc-200 dark:bg-[#0B111E]">
                   <img
                     src={content.heroImage}
                     alt={`${content.brandName} mobile auto repair service van in ${content.footerCity}`}
@@ -174,39 +208,57 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
                     onError={() => setHeroImgError(true)}
                     className="h-full w-full object-cover"
                   />
-                ) : (
-                  <div className="flex h-full min-h-[320px] flex-col items-center justify-center gap-3 bg-zinc-900 p-8 text-center text-white">
-                    <Wrench className="h-10 w-10 text-blue-400" />
-                    <span className="font-display text-xl font-bold">{content.brandName}</span>
-                    <span className="text-sm text-zinc-300">{content.footerAddress}</span>
-                  </div>
-                )}
-              </div>
+                </div>
+              ) : (
+                <HeroBrandShowcase
+                  content={content}
+                  theme={theme}
+                  onSelectSpecialty={(category) => {
+                    setSelectedCategory(category);
+                    document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                />
+              )}
             </div>
           </div>
 
-          {/* 2. Four Key Advantages Strip */}
-          <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 2. Four Key Advantages Strip (transparent over ambient background) */}
+          <div className="mt-8 sm:mt-10 grid grid-cols-1 overflow-hidden rounded-2xl border border-zinc-900/12 bg-transparent dark:border-white/12 sm:grid-cols-2 lg:grid-cols-4">
             {content.advantages.map((adv, idx) => (
-              <div key={idx} className="bg-white p-6">
-                <div className="font-mono text-xs font-medium text-blue-700 tabular-nums">
+              <div
+                key={idx}
+                className={`bg-transparent p-5 sm:p-6 ${
+                  idx < 3 ? 'border-b border-zinc-900/10 dark:border-white/10 lg:border-b-0' : ''
+                } ${
+                  idx === 2 ? 'sm:border-b-0' : ''
+                } ${
+                  idx % 2 === 0 ? 'sm:border-r sm:border-zinc-900/10 dark:sm:border-white/10' : ''
+                } ${
+                  idx < 3 ? 'lg:border-r lg:border-zinc-900/10 dark:lg:border-white/10' : ''
+                }`}
+              >
+                <div className="font-mono text-xs font-medium text-blue-700 dark:text-blue-400 tabular-nums">
                   0{idx + 1}
                 </div>
-                <h2 className="mt-2 font-display text-base font-bold text-zinc-950">{adv.title}</h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{adv.description}</p>
+                <h2 className="mt-2 font-display text-base font-bold text-zinc-950 dark:text-white">
+                  {adv.title}
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-700 dark:text-slate-300">
+                  {adv.description}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
         {/* 3. Catalog Section */}
-        <section id="catalog" className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8">
+        <section id="catalog" className="mx-auto max-w-[1280px] px-4 py-12 sm:py-14 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <h2 className="font-display text-3xl font-bold tracking-tight text-zinc-950 text-balance">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white text-balance">
                 {content.catalogTitle}
               </h2>
-              <p className="mt-2.5 text-base leading-relaxed text-zinc-600">
+              <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-slate-300">
                 {content.catalogSubtitle}
               </p>
             </div>
@@ -214,7 +266,7 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
             {/* Live Search */}
             <div className="relative w-full md:w-72">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-slate-400"
                 aria-hidden="true"
               />
               <label htmlFor="catalog-search" className="sr-only">
@@ -226,13 +278,13 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search brakes, starter, A/C…"
-                className="w-full rounded-lg border border-zinc-300 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-blue-700 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-300 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-blue-700 dark:border-slate-700 dark:bg-[#0D1424] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-500 focus:outline-none"
               />
             </div>
           </div>
 
           {/* Interactive Category Filter Buttons */}
-          <div className="mt-7 flex flex-wrap items-center gap-1.5 border-b border-zinc-200 pb-4">
+          <div className="no-scrollbar mt-7 flex flex-nowrap items-center gap-1.5 overflow-x-auto border-b border-zinc-200 dark:border-slate-800 pb-4 sm:flex-wrap sm:overflow-visible">
             {categories.map((cat) => {
               const active = selectedCategory === cat;
               return (
@@ -242,8 +294,8 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
                   onClick={() => setSelectedCategory(cat)}
                   className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-zinc-900 text-white'
-                      : 'bg-transparent text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-950'
+                      ? 'bg-zinc-900 text-white dark:bg-blue-600 dark:text-white'
+                      : 'bg-transparent text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-950 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-white'
                   }`}
                 >
                   {cat}
@@ -272,9 +324,9 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
                 <article
                   key={product.id}
                   onClick={() => setActiveProduct(product)}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-transform duration-150 hover:-translate-y-0.5 hover:border-zinc-300 cursor-pointer"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white/92 hover:border-zinc-300 dark:border-slate-800 dark:bg-[#0D1424]/88 dark:hover:border-blue-500/60 backdrop-blur-[2px] transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#EFECE6]">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#EFECE6] dark:bg-[#090E1A]">
                     <img
                       src={product.imageUrl}
                       alt={product.name}
@@ -284,32 +336,32 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
-                      <div className="flex items-center justify-between gap-2 text-xs text-zinc-500">
-                        <span className="font-medium text-zinc-700">{product.category}</span>
+                      <div className="flex items-center justify-between gap-2 text-xs text-zinc-500 dark:text-slate-400">
+                        <span className="font-medium text-zinc-700 dark:text-blue-400">{product.category}</span>
                         <span>{product.inStock ? product.turnaround : 'Out of Stock'}</span>
                       </div>
 
-                      <h3 className="mt-2 font-display text-lg font-bold text-zinc-950 leading-snug">
+                      <h3 className="mt-2 font-display text-lg font-bold text-zinc-950 dark:text-white leading-snug">
                         {product.name}
                       </h3>
 
-                      <p className="mt-2 text-sm leading-relaxed text-zinc-600 line-clamp-2">
+                      <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-slate-300 line-clamp-2">
                         {product.shortDescription}
                       </p>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-zinc-100 pt-4">
+                    <div className="mt-5 flex items-center justify-between border-t border-zinc-100 dark:border-slate-800/90 pt-4">
                       <div>
-                        <div className="font-mono text-base font-bold text-zinc-950 tabular-nums">
+                        <div className="font-mono text-base font-bold text-zinc-950 dark:text-white tabular-nums">
                           {hasRange
                             ? `Est. $${minPrice.toFixed(0)} – $${maxPrice.toFixed(0)}`
                             : `Est. $${minPrice.toFixed(0)}`}
                         </div>
-                        <div className="text-[11px] text-zinc-500">
+                        <div className="text-[11px] text-zinc-500 dark:text-slate-400">
                           Confirmed after diagnostics
                         </div>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 group-hover:text-blue-800 whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 group-hover:text-blue-800 dark:text-blue-400 dark:group-hover:text-blue-300 whitespace-nowrap">
                         <span>Configure</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
@@ -320,7 +372,7 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
             })}
 
             {/* Dedicated Custom Specification Card */}
-            <article className="flex flex-col justify-between rounded-2xl border border-zinc-900 bg-zinc-950 p-7 text-white">
+            <article className="flex flex-col justify-between rounded-2xl border border-zinc-900 bg-zinc-950 dark:border-blue-500/40 dark:bg-gradient-to-br dark:from-[#0F1B35] dark:to-[#090F1E] p-7 text-white">
               <div>
                 <div className="text-xs font-medium text-blue-400">
                   Bespoke Service · Any Make & Model
@@ -328,15 +380,15 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
                 <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-white text-balance">
                   {content.customCardTitle}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+                <p className="mt-3 text-sm leading-relaxed text-zinc-300 dark:text-slate-300">
                   {content.customCardDescription}
                 </p>
               </div>
 
-              <div className="mt-8 border-t border-zinc-800 pt-5">
+              <div className="mt-8 border-t border-zinc-800 dark:border-slate-700/70 pt-5">
                 <a
                   href="#custom-calculator"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-600 whitespace-nowrap"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-700 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-3 text-sm font-semibold text-white transition-colors whitespace-nowrap"
                 >
                   <span>{content.customCardCta}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -346,11 +398,11 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
           </div>
 
           {filteredProducts.length === 0 && (
-            <div className="mt-8 rounded-2xl border border-zinc-200 bg-white p-8 text-center">
-              <p className="font-display text-base font-semibold text-zinc-900">
+            <div className="mt-8 rounded-2xl border border-zinc-200 bg-white dark:border-slate-800 dark:bg-[#0D1424] p-8 text-center">
+              <p className="font-display text-base font-semibold text-zinc-900 dark:text-white">
                 No matching packages found
               </p>
-              <p className="mt-1 text-sm text-zinc-500">
+              <p className="mt-1 text-sm text-zinc-500 dark:text-slate-400">
                 Clear your search filter or use the Custom Job Estimator below for specialized repairs.
               </p>
             </div>
@@ -358,13 +410,13 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
         </section>
 
         {/* 4. Approach (3 Steps) + Materials & Standards */}
-        <section id="process" className="border-t border-zinc-200/80 bg-[#EFECE6]/55 py-16 sm:py-20">
+        <section id="process" className="border-t border-zinc-200/80 bg-[#EFECE6]/48 dark:border-slate-800/80 dark:bg-[#0A101D]/62 py-14 sm:py-20">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <h2 className="font-display text-3xl font-bold tracking-tight text-zinc-950 text-balance">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white text-balance">
                 {content.processTitle}
               </h2>
-              <p className="mt-2.5 text-base leading-relaxed text-zinc-600">
+              <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-slate-300">
                 {content.processSubtitle}
               </p>
             </div>
@@ -372,9 +424,9 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
             {/* 3 Numbered Steps */}
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
               {content.processSteps.map((step, idx) => (
-                <div key={idx} className="rounded-2xl border border-zinc-200 bg-white p-7">
-                  <h3 className="font-display text-lg font-bold text-zinc-950">{step.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-600">
+                <div key={idx} className="rounded-2xl border border-zinc-200 bg-white/92 dark:border-slate-800 dark:bg-[#0D1424]/88 backdrop-blur-[2px] p-7">
+                  <h3 className="font-display text-lg font-bold text-zinc-950 dark:text-white">{step.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-slate-300">
                     {step.description}
                   </p>
                 </div>
@@ -382,15 +434,15 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
             </div>
 
             {/* Materials & Warranty Standards */}
-            <div className="mt-10 rounded-2xl border border-zinc-200 bg-white p-7 sm:p-8">
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-100 pb-5">
+            <div className="mt-10 rounded-2xl border border-zinc-200 bg-white/92 dark:border-slate-800 dark:bg-[#0D1424]/88 backdrop-blur-[2px] p-6 sm:p-8">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-100 dark:border-slate-800 pb-5">
                 <div>
-                  <h3 className="font-display text-xl font-bold text-zinc-950">
+                  <h3 className="font-display text-xl font-bold text-zinc-950 dark:text-white">
                     {content.materialsTitle}
                   </h3>
-                  <p className="mt-1 text-sm text-zinc-600">{content.materialsSubtitle}</p>
+                  <p className="mt-1 text-sm text-zinc-600 dark:text-slate-300">{content.materialsSubtitle}</p>
                 </div>
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-700">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-700 dark:text-blue-400">
                   <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{content.warrantyHeadline}</span>
                 </div>
@@ -398,14 +450,14 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
 
               <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {content.materialsList.map((mat, idx) => (
-                  <div key={idx} className="border-b border-zinc-100 pb-3 sm:border-b-0 sm:pb-0">
-                    <div className="text-sm font-semibold text-zinc-900">{mat.title}</div>
-                    <div className="mt-1 text-xs leading-relaxed text-zinc-600">{mat.spec}</div>
+                  <div key={idx} className="border-b border-zinc-100 dark:border-slate-800/80 pb-3 sm:border-b-0 sm:pb-0">
+                    <div className="text-sm font-semibold text-zinc-900 dark:text-white">{mat.title}</div>
+                    <div className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-slate-300">{mat.spec}</div>
                   </div>
                 ))}
               </div>
 
-              <p className="mt-6 border-t border-zinc-100 pt-4 text-xs leading-relaxed text-zinc-500">
+              <p className="mt-6 border-t border-zinc-100 dark:border-slate-800 pt-4 text-xs leading-relaxed text-zinc-500 dark:text-slate-400">
                 {content.warrantyDetails}
               </p>
             </div>
@@ -429,16 +481,19 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
         onAddToCart={handleAddToCart}
       />
 
-      <CartDrawer
-        open={cartOpen}
-        onClose={() => setCartOpen(false)}
-        items={cart}
-        products={products}
-        content={content}
-        onUpdateQty={handleUpdateQty}
-        onRemoveItem={handleRemoveItem}
-        onClearCart={() => persistCart([])}
-      />
+        <CartDrawer
+          open={cartOpen}
+          onClose={() => setCartOpen(false)}
+          items={cart}
+          products={products}
+          content={content}
+          onUpdateQty={handleUpdateQty}
+          onRemoveItem={handleRemoveItem}
+          onClearCart={() => persistCart([])}
+        />
+
+        <FloatingContactWidget content={content} />
+      </div>
     </div>
   );
 };

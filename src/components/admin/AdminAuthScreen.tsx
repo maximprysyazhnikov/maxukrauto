@@ -51,7 +51,7 @@ export const AdminAuthScreen: React.FC<AdminAuthScreenProps> = ({
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F7F6F2] px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-[#F7F6F2] px-4 py-12 text-zinc-900">
       <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-950 text-white">

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
@@ -14,6 +15,11 @@
     color: #18181B;
   }
 
+  html.dark {
+    background-color: #070B14;
+    color: #F1F5F9;
+  }
+
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
@@ -21,6 +27,275 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes chrome-shimmer {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+.chrome-text-sweep {
+  background: linear-gradient(
+    110deg,
+    #cbd5e1 0%,
+    #f8fafc 28%,
+    #ffffff 42%,
+    #94a3b8 56%,
+    #f1f5f9 75%,
+    #cbd5e1 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: chrome-shimmer 5.5s linear infinite;
+}
+
+.cobalt-text-sweep {
+  background: linear-gradient(
+    110deg,
+    #2563eb 0%,
+    #60a5fa 35%,
+    #93c5fd 48%,
+    #2563eb 65%,
+    #3b82f6 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: chrome-shimmer 5.5s linear infinite;
+}
+
+.gunmetal-text-sweep {
+  background: linear-gradient(
+    110deg,
+    #0f172a 0%,
+    #334155 30%,
+    #64748b 44%,
+    #0f172a 58%,
+    #1e293b 80%,
+    #0f172a 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: chrome-shimmer 5.5s linear infinite;
+}
+
+.cobalt-text-sweep-light {
+  background: linear-gradient(
+    110deg,
+    #1e40af 0%,
+    #2563eb 34%,
+    #3b82f6 48%,
+    #1d4ed8 66%,
+    #1e40af 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: chrome-shimmer 5.5s linear infinite;
+}
+
+@keyframes ambient-car-cycle {
+  0% {
+    opacity: 0;
+    transform: translate3d(-12px, 0, 0) scale(0.992);
+  }
+  10% {
+    opacity: 0.12;
+    transform: translate3d(-9px, 0, 0) scale(0.994);
+  }
+  20% {
+    opacity: 0.45;
+    transform: translate3d(-5px, 0, 0) scale(0.997);
+  }
+  30% {
+    opacity: 0.85;
+    transform: translate3d(-1px, 0, 0) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate3d(2px, 0, 0) scale(1.003);
+  }
+  58% {
+    opacity: 0.94;
+    transform: translate3d(6px, 0, 0) scale(1.005);
+  }
+  70% {
+    opacity: 0.56;
+    transform: translate3d(9px, 0, 0) scale(1.007);
+  }
+  82% {
+    opacity: 0.18;
+    transform: translate3d(12px, 0, 0) scale(1.009);
+  }
+  92% {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0) scale(1.01);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0) scale(1.01);
+  }
+}
+
+@keyframes ambient-aura-pulse {
+  0%, 100% {
+    opacity: 0.05;
+    transform: scale(0.97);
+  }
+  36%, 58% {
+    opacity: 0.7;
+    transform: scale(1.02);
+  }
+  92% {
+    opacity: 0.05;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes car-contour-trace {
+  0% {
+    stroke-dashoffset: 2400;
+  }
+  34%, 64% {
+    stroke-dashoffset: 0;
+  }
+  93%, 100% {
+    stroke-dashoffset: -2400;
+  }
+}
+
+.ambient-car-cycle {
+  animation: ambient-car-cycle 32s linear 1 forwards;
+  will-change: opacity, transform;
+}
+
+.ambient-car-aura {
+  animation: ambient-aura-pulse 32s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.car-contour-trace {
+  stroke-dasharray: 2400;
+  animation: car-contour-trace 32s ease-in-out 1 forwards;
+}
+
+.car-contour-trace-fast {
+  stroke-dasharray: 2400;
+  animation: car-contour-trace 32s cubic-bezier(0.37, 0, 0.63, 1) 1 forwards;
+}
+
+@keyframes ambient-wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes road-dash-scroll {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 160;
+  }
+}
+
+@keyframes road-line-trace {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  32%, 66% {
+    stroke-dashoffset: 0;
+  }
+  93%, 100% {
+    stroke-dashoffset: -1000;
+  }
+}
+
+.ambient-wheel-spin {
+  animation: ambient-wheel-spin 5.6s linear infinite;
+  transform-origin: 0px 0px;
+}
+
+.road-line-trace {
+  stroke-dasharray: 1000;
+  animation: road-line-trace 32s ease-in-out 1 forwards;
+}
+
+.road-dash-scroll {
+  stroke-dasharray: 42 38;
+  animation: road-dash-scroll 3.6s linear infinite;
+}
+
+@keyframes phone-ring-vibrate {
+  0%, 72%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(-1.5px, 0, 0) rotate(-11deg);
+  }
+  78% {
+    transform: translate3d(1.5px, -1px, 0) rotate(11deg);
+  }
+  81% {
+    transform: translate3d(-1.5px, 0, 0) rotate(-9deg);
+  }
+  84% {
+    transform: translate3d(1.5px, 0, 0) rotate(9deg);
+  }
+  87% {
+    transform: translate3d(-1px, 0, 0) rotate(-6deg);
+  }
+  90% {
+    transform: translate3d(1px, 0, 0) rotate(5deg);
+  }
+  93% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes phone-halo-ping {
+  0%, 68% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  74% {
+    transform: scale(1.06);
+    opacity: 0.45;
+  }
+  96%, 100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.phone-vibrate-icon {
+  animation: phone-ring-vibrate 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.phone-halo-ring {
+  animation: phone-halo-ping 3.6s ease-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -31,4 +306,25 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+  .ambient-car-cycle {
+    animation: none !important;
+    opacity: 0.45 !important;
+    transform: none !important;
+  }
+  .ambient-car-aura,
+  .car-contour-trace,
+  .car-contour-trace-fast,
+  .road-line-trace,
+  .ambient-wheel-spin,
+  .road-dash-scroll,
+  .phone-vibrate-icon,
+  .phone-halo-ring {
+    animation: none !important;
+  }
+  .car-contour-trace,
+  .car-contour-trace-fast,
+  .road-line-trace {
+    stroke-dashoffset: 0 !important;
+  }
 }
+

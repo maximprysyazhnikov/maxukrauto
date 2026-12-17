@@ -19,8 +19,19 @@ function checkIsAdminRoute(): boolean {
   );
 }
 
+export type SiteTheme = 'dark' | 'light';
+
 export default function App() {
   const [isAdminRoute, setIsAdminRoute] = useState<boolean>(checkIsAdminRoute);
+  const [theme, setTheme] = useState<SiteTheme>(() => {
+    try {
+      const saved = window.localStorage.getItem('maxukrauto_theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+      return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    } catch {
+      return 'dark';
+    }
+  });
   const [content, setContent] = useState<SiteContent>(DEFAULT_SITE_CONTENT);
   const [products, setProducts] = useState<Product[]>(DEFAULT_PRODUCTS);
   const [calculatorServices, setCalculatorServices] = useState(
@@ -29,6 +40,19 @@ export default function App() {
   const [calculatorTiers, setCalculatorTiers] = useState(
     CUSTOM_MATERIAL_TIERS.map((t) => ({ id: t.id, label: t.label }))
   );
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      window.localStorage.setItem('maxukrauto_theme', theme);
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const loadStorefront = useCallback(async () => {
     try {
@@ -80,6 +104,8 @@ export default function App() {
       products={products}
       calculatorServices={calculatorServices}
       calculatorTiers={calculatorTiers}
+      theme={theme}
+      onToggleTheme={toggleTheme}
     />
   );
 }

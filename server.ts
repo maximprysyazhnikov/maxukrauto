@@ -97,6 +97,11 @@ const upload = multer({
   limits: { fileSize: 5 * 1024 * 1024 },
 });
 
+const videoUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 25 * 1024 * 1024 },
+});
+
 function detectImageType(buffer: Buffer): { ext: string; mime: string } | null {
   if (buffer.length < 12) return null;
   // JPEG: FF D8 FF
@@ -118,6 +123,24 @@ function detectImageType(buffer: Buffer): { ext: string; mime: string } | null {
     buffer.subarray(8, 12).toString('ascii') === 'WEBP'
   ) {
     return { ext: '.webp', mime: 'image/webp' };
+  }
+  return null;
+}
+
+function detectVideoType(buffer: Buffer): { ext: string; mime: string } | null {
+  if (buffer.length < 12) return null;
+  // MP4 / ISO Base Media: 'ftyp' at bytes 4..8
+  if (buffer.subarray(4, 8).toString('ascii') === 'ftyp') {
+    return { ext: '.mp4', mime: 'video/mp4' };
+  }
+  // WebM / Matroska EBML header: 1A 45 DF A3
+  if (
+    buffer[0] === 0x1a &&
+    buffer[1] === 0x45 &&
+    buffer[2] === 0xdf &&
+    buffer[3] === 0xa3
+  ) {
+    return { ext: '.webm', mime: 'video/webm' };
   }
   return null;
 }
@@ -749,6 +772,41 @@ app.post(
   }
 );
 
+app.post(
+  '/api/admin/upload-video',
+  requireAdmin,
+  (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    videoUpload.single('file')(req, res, (err: unknown) => {
+      if (err) {
+        const message = err instanceof Error ? err.message : 'Video upload failed';
+        res.status(400).json({ error: message });
+        return;
+      }
+      next();
+    });
+  },
+  (req: AuthenticatedRequest, res: Response) => {
+    const file = req.file;
+    if (!file) {
+      res.status(400).json({ error: 'No video file provided.' });
+      return;
+    }
+    const detected = detectVideoType(file.buffer);
+    if (!detected) {
+      res.status(400).json({ error: 'Only valid MP4 or WebM videos up to 25 MB are allowed.' });
+      return;
+    }
+    const filename = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${detected.ext}`;
+    const destPath = path.resolve(UPLOADS_DIR, filename);
+    if (!destPath.startsWith(UPLOADS_DIR + path.sep)) {
+      res.status(403).json({ error: 'Invalid upload path.' });
+      return;
+    }
+    fs.writeFileSync(destPath, file.buffer);
+    res.status(201).json({ url: `/uploads/${filename}` });
+  }
+);
+
 // ================= ADMIN CMS CONTENT =================
 
 app.get('/api/admin/content', requireAdmin, (_req: AuthenticatedRequest, res: Response) => {
@@ -764,10 +822,22 @@ app.put('/api/admin/content', requireAdmin, (req: AuthenticatedRequest, res: Res
     return;
   }
 
+  const nextHeroVideo = cleanString(body.heroVideoUrl ?? current.heroVideoUrl ?? '', 500);
+  if (nextHeroVideo && !isSafeImageUrl(nextHeroVideo)) {
+    res.status(400).json({ error: 'Invalid hero video URL.' });
+    return;
+  }
+
+  const rawMode = body.heroMediaMode ?? current.heroMediaMode ?? 'showcase';
+  const nextHeroMode: 'showcase' | 'video' | 'image' =
+    rawMode === 'video' || rawMode === 'image' || rawMode === 'showcase' ? rawMode : 'showcase';
+
   const nextContent: SiteContent = {
     ...DEFAULT_SITE_CONTENT,
     ...current,
     ...body,
+    heroMediaMode: nextHeroMode,
+    heroVideoUrl: nextHeroVideo,
     heroImage: nextHeroImg,
     freeShippingThreshold: Math.max(0, Number(body.freeShippingThreshold ?? current.freeShippingThreshold) || 0),
     flatShippingFee: Math.max(0, Number(body.flatShippingFee ?? current.flatShippingFee) || 0),
@@ -845,6 +915,31 @@ app.post('/api/admin/telegram/test', requireAdmin, async (req: AuthenticatedRequ
     return;
   }
   res.json({ ok: true });
+});
+
+// ================= SEO ROUTES =================
+
+app.get('/robots.txt', (req: Request, res: Response) => {
+  const baseUrl = (process.env.APP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+  res.type('text/plain').send(
+    `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/admin\n\nSitemap: ${baseUrl}/sitemap.xml\n`
+  );
+});
+
+app.get('/sitemap.xml', (req: Request, res: Response) => {
+  const baseUrl = (process.env.APP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+  const today = new Date().toISOString().split('T')[0];
+  res.type('application/xml').send(
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+      `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+      `  <url>\n` +
+      `    <loc>${baseUrl}/</loc>\n` +
+      `    <lastmod>${today}</lastmod>\n` +
+      `    <changefreq>weekly</changefreq>\n` +
+      `    <priority>1.0</priority>\n` +
+      `  </url>\n` +
+      `</urlset>\n`
+  );
 });
 
 // ================= VITE / STATIC SERVING =================

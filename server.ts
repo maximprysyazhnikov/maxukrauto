@@ -229,6 +229,8 @@ app.post('/api/custom-quotes', async (req: Request, res: Response) => {
   res.status(201).json({
     quoteNumber: record.quoteNumber,
     estimatedTotal: record.estimatedTotal,
+    totalMinEstimate: estimate.totalMinEstimate,
+    totalMaxEstimate: estimate.totalMaxEstimate,
     estimatedTurnaround: record.estimatedTurnaround,
     partsEstimate: record.partsEstimate,
     laborEstimate: record.laborEstimate,
@@ -586,6 +588,8 @@ function parseProductBody(body: Record<string, unknown>, existingId?: string): O
   const name = cleanString(body.name, 160);
   const category = cleanString(body.category, 80);
   const basePrice = Number(body.basePrice);
+  const rawMaxBase = body.maxBasePrice != null && body.maxBasePrice !== '' ? Number(body.maxBasePrice) : undefined;
+  const maxBasePrice = rawMaxBase != null && Number.isFinite(rawMaxBase) && rawMaxBase > basePrice ? Math.round(rawMaxBase * 100) / 100 : undefined;
   const turnaround = cleanString(body.turnaround, 120);
   const shortDescription = cleanString(body.shortDescription, 400);
   const fullDescription = cleanString(body.fullDescription, 2000);
@@ -613,11 +617,14 @@ function parseProductBody(body: Record<string, unknown>, existingId?: string): O
     const obj = v as Record<string, unknown>;
     const label = cleanString(obj.label, 120);
     const price = Number(obj.price);
+    const rawMax = obj.maxPrice != null && obj.maxPrice !== '' ? Number(obj.maxPrice) : undefined;
+    const maxPrice = rawMax != null && Number.isFinite(rawMax) && rawMax > price ? Math.round(rawMax * 100) / 100 : undefined;
     if (!label || !Number.isFinite(price) || price < 0) continue;
     variants.push({
       id: cleanString(obj.id, 60) || `var-${crypto.randomBytes(4).toString('hex')}`,
       label,
       price: Math.round(price * 100) / 100,
+      maxPrice,
       turnaround: cleanString(obj.turnaround, 100) || turnaround,
       sku: cleanString(obj.sku, 40),
     });
@@ -628,6 +635,7 @@ function parseProductBody(body: Record<string, unknown>, existingId?: string): O
       id: `var-${crypto.randomBytes(4).toString('hex')}`,
       label: 'Standard Package',
       price: Math.round(basePrice * 100) / 100,
+      maxPrice: maxBasePrice,
       turnaround: turnaround || '1–2 days',
     });
   }
@@ -643,6 +651,7 @@ function parseProductBody(body: Record<string, unknown>, existingId?: string): O
     name,
     category,
     basePrice: Math.round(basePrice * 100) / 100,
+    maxBasePrice,
     turnaround: turnaround || '1–2 days',
     inStock,
     badgeText,

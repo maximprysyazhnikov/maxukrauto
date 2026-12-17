@@ -9,7 +9,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   cartButtonLabel: 'Cart',
   heroTitle: 'Full-Service Mobile Auto Repair At Your Location',
   heroSubtitle:
-    'Certified mobile diagnostics, brakes, suspension, starters, alternators, A/C, and electrical repair across Exton, PA. Order pre-configured service kits or request a custom driveway dispatch without waiting on a tow truck.',
+    'Certified mobile diagnostics, brakes, suspension, starters, alternators, A/C, and electrical repair across Exton, PA. Browse estimated service ranges or request a custom driveway dispatch without waiting on a tow truck.',
   heroPrimaryCta: 'Explore Parts & Services',
   heroSecondaryCta: 'Estimate Custom Job',
   heroImage: '/src/assets/images/hero_mobile_mechanic_1797469821010.jpg',
@@ -28,15 +28,15 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     },
     {
       title: '12-Month Workmanship Warranty',
-      description: 'Upfront itemized estimates before tools touch your vehicle, backed by parts and labor coverage.'
+      description: 'Estimated price ranges upfront, with exact final cost confirmed after on-site inspection.'
     }
   ],
   catalogTitle: 'Service Packages & OEM Kits',
   catalogSubtitle:
-    'Select a turnkey parts-and-installation package or configure a specific axle, sensor, or electrical assembly. Pricing updates automatically by specification.',
+    'Listed prices show typical min–max ranges across standard passenger vehicles. Exact final pricing is confirmed after on-site diagnostics and fastener/parts inspection.',
   customCardTitle: 'Custom Repair or Multi-System Job',
   customCardDescription:
-    'Need custom wiring diagnostics, multi-axle suspension work, fleet maintenance, or parts sourced to your VIN? Calculate a tailored estimate in seconds.',
+    'Need custom wiring diagnostics, multi-axle suspension work, fleet maintenance, or parts sourced to your VIN? Calculate an estimated min–max range in seconds.',
   customCardCta: 'Open Custom Calculator',
   processTitle: 'Three Steps From Fault To Road-Ready',
   processSubtitle: 'Built around your schedule so you never lose a workday sitting in a shop waiting room.',
@@ -44,15 +44,15 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     {
       title: '01. Select Service or Submit VIN',
       description:
-        'Pick a service kit from the catalog or enter your vehicle symptoms, dimensions, and distance in our custom estimator.'
+        'Pick a service kit from the catalog or enter your vehicle symptoms, scope, and distance in our custom estimator.'
     },
     {
-      title: '02. Mobile Van Dispatch & Prep',
+      title: '02. On-Site Inspection & Exact Quote',
       description:
-        'We verify OEM fitment against your vehicle, load calibrated diagnostic gear and components, and confirm your arrival window.'
+        'We inspect the vehicle on location, verify OEM fitment and fastener condition, and confirm the exact total before major work begins.'
     },
     {
-      title: '03. On-Site Repair & Verification',
+      title: '03. Precision Repair & Road Test',
       description:
         'Your repair is completed cleanly at your location, torque-checked, road-tested, and documented on your service invoice.'
     }
@@ -88,7 +88,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   ],
   calculatorTitle: 'Interactive Custom Job & Parts Estimator',
   calculatorSubtitle:
-    'Configure repair type, parts grade, vehicle scope, and distance from Exton, PA for a live server-calculated quote.',
+    'Configure repair type, parts grade, vehicle scope, and distance from Exton, PA for an estimated min–max range. Final exact pricing is locked in after on-site diagnostics.',
   calculatorSubmitLabel: 'Submit Custom Request',
   freeShippingThreshold: 250,
   flatShippingFee: 25,
@@ -105,7 +105,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   footerEmail: 'maxukrauto@gmail.com',
   footerInstagram: '@maxautoukr',
   footerTagline: 'Mobile Mechanic · We Come To You',
-  footerWarrantyNote: 'Licensed mobile automotive repair & parts supply. Upfront estimates, zero tow fees.',
+  footerWarrantyNote: 'Licensed mobile automotive repair & parts supply. Transparent estimates, zero tow fees.',
+  pricingRangeNote:
+    'Shown prices are estimated min–max ranges. Exact final cost is confirmed on-site after physical inspection & diagnostics before work begins.',
   trackerTitle: 'Track Order or Repair Status',
   trackerSubtitle: 'Enter your order number (e.g. MUA-1001) to view real-time workshop progress.'
 };
@@ -117,17 +119,18 @@ export const DEFAULT_PRODUCTS: Product[] = [
     name: 'Check Engine & No-Start Diagnostics',
     category: 'Diagnostics',
     basePrice: 95,
+    maxBasePrice: 225,
     turnaround: 'Same-day · 45–90 min on-site',
     inStock: true,
     badgeText: 'Most Requested',
     shortDescription:
       'Comprehensive OBD-II module scan, live sensor stream analysis, and starter/battery voltage drop testing at your driveway.',
     fullDescription:
-      'Eliminate guesswork before replacing expensive components. Our mobile diagnostic session covers full-module fault retrieval, live fuel-trim and ignition waveform inspection, starter draw profiling, and a written repair roadmap.',
+      'Eliminate guesswork before replacing expensive components. Our mobile diagnostic session covers full-module fault retrieval, live fuel-trim and ignition waveform inspection, starter draw profiling, and a written repair roadmap with exact final pricing.',
     specs: [
       'Full ECU, ABS, SRS & Transmission module scan',
       'Battery CCA load test & starter amp-draw check',
-      'Printed/digital diagnostic report with torque & part specs',
+      'Written diagnostic report with exact repair quote',
       'Diagnostic fee credited toward approved same-week repair'
     ],
     imageUrl: '/src/assets/images/product_diagnostic_scan_1797469821256.jpg',
@@ -137,21 +140,24 @@ export const DEFAULT_PRODUCTS: Product[] = [
         id: 'diag-obd',
         label: 'Check Engine OBD-II & Live Sensor Scan',
         price: 95,
-        turnaround: 'Same-day · 45 min',
+        maxPrice: 135,
+        turnaround: 'Same-day · 45–60 min',
         sku: 'MUA-DIAG-01'
       },
       {
         id: 'diag-nostart',
         label: 'No-Start & Parasitic Draw Lab',
         price: 145,
-        turnaround: 'Same-day · 90 min',
+        maxPrice: 210,
+        turnaround: 'Same-day · 60–120 min',
         sku: 'MUA-DIAG-02'
       },
       {
         id: 'diag-ppi',
         label: 'Pre-Purchase Full Vehicle Inspection',
         price: 175,
-        turnaround: 'Scheduled · 120 min',
+        maxPrice: 245,
+        turnaround: 'Scheduled · 90–120 min',
         sku: 'MUA-DIAG-03'
       }
     ]
@@ -162,13 +168,14 @@ export const DEFAULT_PRODUCTS: Product[] = [
     name: 'Brake Pads, Rotors & Caliper Service',
     category: 'Brakes',
     basePrice: 320,
-    turnaround: '1–2 days · 90 min mobile install',
+    maxBasePrice: 840,
+    turnaround: '1–2 days · 1.5–3 hrs mobile install',
     inStock: true,
     badgeText: 'OEM Ceramic',
     shortDescription:
       'Quiet, low-dust ceramic brake pads paired with coated ventilated rotors, slide-pin lubrication, and on-site caliper service.',
     fullDescription:
-      'Complete axle brake overhaul performed cleanly in your driveway. Includes Geomet-coated high-carbon rotors, chamfered ceramic pads, stainless abutment clips, high-temp silicone pin lubrication, and brake fluid condition check.',
+      'Complete axle brake overhaul performed cleanly in your driveway. Range reflects rotor size, electronic parking brake calibration, or seized caliper brackets verified on inspection.',
     specs: [
       'High-carbon coated ventilated brake rotors',
       'Low-dust, noise-shimmed ceramic brake pads',
@@ -182,21 +189,24 @@ export const DEFAULT_PRODUCTS: Product[] = [
         id: 'brk-rear',
         label: 'Rear Axle Pads & Rotors (Parts + Labor)',
         price: 320,
-        turnaround: 'Next-day · 90 min',
+        maxPrice: 440,
+        turnaround: 'Next-day · 90–120 min',
         sku: 'MUA-BRK-R1'
       },
       {
         id: 'brk-front',
         label: 'Front Axle Pads & Rotors (Parts + Labor)',
         price: 345,
-        turnaround: 'Next-day · 90 min',
+        maxPrice: 475,
+        turnaround: 'Next-day · 90–120 min',
         sku: 'MUA-BRK-F1'
       },
       {
         id: 'brk-full',
         label: 'Four-Wheel Complete Brake Overhaul',
         price: 625,
-        turnaround: '1–2 days · 3 hrs',
+        maxPrice: 840,
+        turnaround: '1–2 days · 2.5–3.5 hrs',
         sku: 'MUA-BRK-ALL'
       }
     ]
@@ -207,13 +217,14 @@ export const DEFAULT_PRODUCTS: Product[] = [
     name: 'Starters & Alternators Test & Replace',
     category: 'Starting & Charging',
     basePrice: 85,
-    turnaround: 'Same-day / Next-day · 1–2 hrs',
+    maxBasePrice: 680,
+    turnaround: 'Same-day / Next-day · 1–3 hrs',
     inStock: true,
     badgeText: 'Rapid Dispatch',
     shortDescription:
       'Bench-verified charging diagnostics and direct-fit replacement for failed starters, alternators, and serpentine drive belts.',
     fullDescription:
-      'Stranded with a dead crank or battery warning light? We test ripple voltage, alternator output under load, and starter solenoid signal before installing heavy-duty OEM-spec replacements right where your car is parked.',
+      'Stranded with a dead crank or battery warning light? We test ripple voltage, alternator output under load, and starter solenoid signal before confirming the exact OEM part and labor cost for your engine layout.',
     specs: [
       'Ripple & voltage-drop charging system audit',
       '100% load-tested starter or high-output alternator',
@@ -227,6 +238,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
         id: 'chr-test',
         label: 'On-Site Charging & Starter Test Only',
         price: 85,
+        maxPrice: 125,
         turnaround: 'Same-day · 45 min',
         sku: 'MUA-CHG-01'
       },
@@ -234,14 +246,16 @@ export const DEFAULT_PRODUCTS: Product[] = [
         id: 'chr-starter',
         label: 'Heavy-Duty Starter Assembly + Install',
         price: 375,
-        turnaround: 'Next-day · 2 hrs',
+        maxPrice: 540,
+        turnaround: 'Next-day · 1.5–3 hrs',
         sku: 'MUA-STR-02'
       },
       {
         id: 'chr-alt',
         label: 'OEM High-Output Alternator + Belt Check',
         price: 440,
-        turnaround: 'Next-day · 2.5 hrs',
+        maxPrice: 680,
+        turnaround: 'Next-day · 2–3.5 hrs',
         sku: 'MUA-ALT-03'
       }
     ]
@@ -252,13 +266,14 @@ export const DEFAULT_PRODUCTS: Product[] = [
     name: 'Control Arms, Struts & Suspension Kit',
     category: 'Suspension',
     basePrice: 265,
+    maxBasePrice: 1050,
     turnaround: '1–3 days · 2–4 hrs on-site',
     inStock: true,
     badgeText: 'Heavy-Duty',
     shortDescription:
       'Eliminate clunks, wandering steering, and uneven tire wear with forged control arms, loaded quick-struts, and sway bar links.',
     fullDescription:
-      'Precision suspension restoration for sedans, crossovers, and light trucks. All bushings are pre-loaded at ride height before final torque so your suspension rides tight and quiet over Pennsylvania roads.',
+      'Precision suspension restoration for sedans, crossovers, and light trucks. Final range accounts for rusted/seized alignment bolts or multi-link aluminum arm configurations inspected on site.',
     specs: [
       'Forged aluminum or stamped steel OEM control arms',
       'Pre-assembled coilover struts with upper mounts',
@@ -272,21 +287,24 @@ export const DEFAULT_PRODUCTS: Product[] = [
         id: 'sus-links',
         label: 'Sway Bar Links & Ball Joint Pair',
         price: 265,
-        turnaround: '1–2 days · 1.5 hrs',
+        maxPrice: 390,
+        turnaround: '1–2 days · 1.5–2 hrs',
         sku: 'MUA-SUS-01'
       },
       {
         id: 'sus-struts',
         label: 'Front Strut Assembly Pair + Install',
         price: 510,
-        turnaround: '2–3 days · 2.5 hrs',
+        maxPrice: 740,
+        turnaround: '2–3 days · 2.5–3.5 hrs',
         sku: 'MUA-SUS-02'
       },
       {
         id: 'sus-full',
         label: 'Lower Control Arms & Struts Package',
         price: 790,
-        turnaround: '2–3 days · 4 hrs',
+        maxPrice: 1050,
+        turnaround: '2–3 days · 3.5–5 hrs',
         sku: 'MUA-SUS-03'
       }
     ]
@@ -297,13 +315,14 @@ export const DEFAULT_PRODUCTS: Product[] = [
     name: 'A/C Diagnostics & Electrical Repair',
     category: 'A/C & Electrical',
     basePrice: 145,
-    turnaround: 'Same-day / Next-day · 1–2 hrs',
+    maxBasePrice: 790,
+    turnaround: 'Same-day / Next-day · 1–3.5 hrs',
     inStock: true,
     badgeText: 'Precision Lab',
     shortDescription:
       'R-134a / R-1234yf pressure diagnosis, UV leak tracing, wiring harness repair, lighting modules, and relay troubleshooting.',
     fullDescription:
-      'Warm cabin air or intermittent lighting faults need methodical pressure and circuit testing. We run manifold vacuum & pressure diagnostics, UV dye inspection, and sealed OEM-grade wire splicing on site.',
+      'Warm cabin air or intermittent lighting faults need methodical pressure and circuit testing. We verify exact refrigerant type, leak location, and circuit continuity on site before quoting any additional components.',
     specs: [
       'High/low side manifold pressure & vent temp telemetry',
       'UV fluorescent dye leak detection & O-ring service',
@@ -317,13 +336,15 @@ export const DEFAULT_PRODUCTS: Product[] = [
         id: 'ac-wiring',
         label: 'Electrical Wiring & Lighting Fault Repair',
         price: 145,
-        turnaround: 'Same-day · 90 min',
+        maxPrice: 280,
+        turnaround: 'Same-day · 1–2 hrs',
         sku: 'MUA-ELC-01'
       },
       {
         id: 'ac-recharge',
         label: 'A/C Pressure Diagnostic, Vacuum & Recharge',
         price: 185,
+        maxPrice: 295,
         turnaround: 'Same-day · 90 min',
         sku: 'MUA-AC-02'
       },
@@ -331,7 +352,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
         id: 'ac-comp',
         label: 'A/C Compressor & Condenser Service Kit',
         price: 560,
-        turnaround: '2 days · 3.5 hrs',
+        maxPrice: 790,
+        turnaround: '2 days · 3–4.5 hrs',
         sku: 'MUA-AC-03'
       }
     ]
@@ -353,6 +375,10 @@ export const CUSTOM_MATERIAL_TIERS = [
   { id: 'euro_performance', label: 'European / Performance Spec', multiplier: 1.48 }
 ];
 
+function roundToFive(n: number): number {
+  return Math.max(0, Math.round(n / 5) * 5);
+}
+
 export function calculateCustomEstimateServer(input: {
   serviceType: string;
   materialTier: string;
@@ -365,9 +391,6 @@ export function calculateCustomEstimateServer(input: {
   const tier =
     CUSTOM_MATERIAL_TIERS.find((t) => t.id === input.materialTier) ?? CUSTOM_MATERIAL_TIERS[0];
 
-  // Clamp dimensions into safe realistic bounds:
-  // dimensionWidth = estimated job complexity units / axles or components (1..10)
-  // dimensionHeight = estimated bay hours (1..16)
   const units = Math.max(1, Math.min(10, Number(input.dimensionWidth) || 2));
   const hours = Math.max(1, Math.min(16, Number(input.dimensionHeight) || 2));
   const miles = Math.max(0, Math.min(120, Number(input.distanceMiles) || 10));
@@ -376,6 +399,13 @@ export function calculateCustomEstimateServer(input: {
   const laborEstimate = Math.round(hours * service.laborRate * (tier.multiplier > 1.3 ? 1.1 : 1.0));
   const dispatchFee = miles <= 10 ? 0 : Math.round((miles - 10) * 1.75);
   const totalEstimate = partsEstimate + laborEstimate + dispatchFee;
+
+  const partsMinEstimate = roundToFive(partsEstimate * 0.9);
+  const partsMaxEstimate = roundToFive(partsEstimate * 1.25);
+  const laborMinEstimate = roundToFive(laborEstimate * 0.95);
+  const laborMaxEstimate = roundToFive(laborEstimate * 1.35);
+  const totalMinEstimate = partsMinEstimate + laborMinEstimate + dispatchFee;
+  const totalMaxEstimate = partsMaxEstimate + laborMaxEstimate + dispatchFee;
 
   let estimatedTurnaround = 'Same-day · 2–3 hrs on-site';
   if (hours >= 5 || units >= 5) {
@@ -386,9 +416,15 @@ export function calculateCustomEstimateServer(input: {
 
   return {
     partsEstimate,
+    partsMinEstimate,
+    partsMaxEstimate,
     laborEstimate,
+    laborMinEstimate,
+    laborMaxEstimate,
     dispatchFee,
     totalEstimate,
+    totalMinEstimate,
+    totalMaxEstimate,
     estimatedTurnaround
   };
 }

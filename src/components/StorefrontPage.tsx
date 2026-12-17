@@ -259,6 +259,15 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
                 product.variants.length > 0
                   ? Math.min(...product.variants.map((v) => v.price))
                   : product.basePrice;
+              const variantMaxes = product.variants
+                .map((v) => v.maxPrice ?? v.price)
+                .filter((n) => Number.isFinite(n));
+              const maxPrice =
+                variantMaxes.length > 0
+                  ? Math.max(...variantMaxes, product.maxBasePrice ?? 0)
+                  : product.maxBasePrice ?? minPrice;
+              const hasRange = maxPrice > minPrice;
+
               return (
                 <article
                   key={product.id}
@@ -291,10 +300,14 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
 
                     <div className="mt-5 flex items-center justify-between border-t border-zinc-100 pt-4">
                       <div>
-                        <span className="text-xs text-zinc-500">From </span>
-                        <span className="font-mono text-base font-bold text-zinc-950 tabular-nums">
-                          ${minPrice.toFixed(0)}
-                        </span>
+                        <div className="font-mono text-base font-bold text-zinc-950 tabular-nums">
+                          {hasRange
+                            ? `Est. $${minPrice.toFixed(0)} – $${maxPrice.toFixed(0)}`
+                            : `Est. $${minPrice.toFixed(0)}`}
+                        </div>
+                        <div className="text-[11px] text-zinc-500">
+                          Confirmed after diagnostics
+                        </div>
                       </div>
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 group-hover:text-blue-800 whitespace-nowrap">
                         <span>Configure</span>
@@ -344,7 +357,7 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
           )}
         </section>
 
-        {/* 4. Approach (3 Steps) + Testimonial + Materials & Standards */}
+        {/* 4. Approach (3 Steps) + Materials & Standards */}
         <section id="process" className="border-t border-zinc-200/80 bg-[#EFECE6]/55 py-16 sm:py-20">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
@@ -368,54 +381,33 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
               ))}
             </div>
 
-            {/* Client Testimonial + Materials & Warranty Split */}
-            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-7 sm:p-8">
+            {/* Materials & Warranty Standards */}
+            <div className="mt-10 rounded-2xl border border-zinc-200 bg-white p-7 sm:p-8">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-100 pb-5">
                 <div>
-                  <div className="text-xs font-medium text-zinc-500">Verified Local Client</div>
-                  <blockquote className="mt-4 text-base leading-relaxed text-zinc-900">
-                    “{content.testimonialQuote}”
-                  </blockquote>
+                  <h3 className="font-display text-xl font-bold text-zinc-950">
+                    {content.materialsTitle}
+                  </h3>
+                  <p className="mt-1 text-sm text-zinc-600">{content.materialsSubtitle}</p>
                 </div>
-
-                <div className="mt-6 border-t border-zinc-100 pt-5">
-                  <div className="font-display text-sm font-bold text-zinc-950">
-                    {content.testimonialAuthor}
-                  </div>
-                  <div className="mt-0.5 text-xs text-zinc-500">{content.testimonialRole}</div>
-                  <div className="mt-2 text-xs font-medium text-blue-700">
-                    {content.testimonialOutcome}
-                  </div>
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-700">
+                  <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{content.warrantyHeadline}</span>
                 </div>
               </div>
 
-              <div className="lg:col-span-7 rounded-2xl border border-zinc-200 bg-white p-7 sm:p-8">
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-100 pb-5">
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-zinc-950">
-                      {content.materialsTitle}
-                    </h3>
-                    <p className="mt-1 text-sm text-zinc-600">{content.materialsSubtitle}</p>
+              <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {content.materialsList.map((mat, idx) => (
+                  <div key={idx} className="border-b border-zinc-100 pb-3 sm:border-b-0 sm:pb-0">
+                    <div className="text-sm font-semibold text-zinc-900">{mat.title}</div>
+                    <div className="mt-1 text-xs leading-relaxed text-zinc-600">{mat.spec}</div>
                   </div>
-                  <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-700">
-                    <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>{content.warrantyHeadline}</span>
-                  </div>
-                </div>
-
-                <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  {content.materialsList.map((mat, idx) => (
-                    <div key={idx} className="border-b border-zinc-100 pb-3 sm:border-b-0 sm:pb-0">
-                      <div className="text-sm font-semibold text-zinc-900">{mat.title}</div>
-                      <div className="mt-1 text-xs leading-relaxed text-zinc-600">{mat.spec}</div>
-                    </div>
-                  ))}
-                </div>
-
-                <p className="mt-6 border-t border-zinc-100 pt-4 text-xs leading-relaxed text-zinc-500">
-                  {content.warrantyDetails}
-                </p>
+                ))}
               </div>
+
+              <p className="mt-6 border-t border-zinc-100 pt-4 text-xs leading-relaxed text-zinc-500">
+                {content.warrantyDetails}
+              </p>
             </div>
           </div>
         </section>

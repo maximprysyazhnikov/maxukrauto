@@ -12,6 +12,7 @@ const EMPTY_PRODUCT: Omit<Product, 'id' | 'slug' | 'updatedAt'> = {
   name: '',
   category: 'Diagnostics',
   basePrice: 120,
+  maxBasePrice: 180,
   turnaround: 'Same-day · 60 min',
   inStock: true,
   badgeText: '',
@@ -24,6 +25,7 @@ const EMPTY_PRODUCT: Omit<Product, 'id' | 'slug' | 'updatedAt'> = {
       id: 'var-std',
       label: 'Standard Package',
       price: 120,
+      maxPrice: 180,
       turnaround: 'Same-day · 60 min',
       sku: 'MUA-NEW-01',
     },
@@ -60,6 +62,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
       name: p.name,
       category: p.category,
       basePrice: p.basePrice,
+      maxBasePrice: p.maxBasePrice,
       turnaround: p.turnaround,
       inStock: p.inStock,
       badgeText: p.badgeText,
@@ -253,7 +256,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
             <div>
               <label className="block text-xs font-semibold text-zinc-700">Title *</label>
               <input
@@ -275,7 +278,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-zinc-700">Base Price ($) *</label>
+              <label className="block text-xs font-semibold text-zinc-700">Min Est. ($) *</label>
               <input
                 type="number"
                 min={0}
@@ -283,6 +286,23 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                 required
                 value={form.basePrice}
                 onChange={(e) => setForm({ ...form, basePrice: Number(e.target.value) })}
+                className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 font-mono text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-zinc-700">Max Est. ($)</label>
+              <input
+                type="number"
+                min={0}
+                step="0.01"
+                value={form.maxBasePrice ?? ''}
+                placeholder="Optional"
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    maxBasePrice: e.target.value === '' ? undefined : Number(e.target.value),
+                  })
+                }
                 className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 font-mono text-sm"
               />
             </div>
@@ -412,15 +432,28 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                     placeholder="Variant name"
                     value={v.label}
                     onChange={(e) => updateVariant(idx, { label: e.target.value })}
-                    className="sm:col-span-5 rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-xs"
+                    className="sm:col-span-4 rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-xs"
                   />
                   <input
                     type="number"
                     min={0}
                     step="0.01"
-                    placeholder="Price"
+                    placeholder="Min $"
                     value={v.price}
                     onChange={(e) => updateVariant(idx, { price: Number(e.target.value) })}
+                    className="sm:col-span-2 rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 font-mono text-xs"
+                  />
+                  <input
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    placeholder="Max $"
+                    value={v.maxPrice ?? ''}
+                    onChange={(e) =>
+                      updateVariant(idx, {
+                        maxPrice: e.target.value === '' ? undefined : Number(e.target.value),
+                      })
+                    }
                     className="sm:col-span-2 rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 font-mono text-xs"
                   />
                   <input
@@ -428,7 +461,7 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                     placeholder="Turnaround"
                     value={v.turnaround}
                     onChange={(e) => updateVariant(idx, { turnaround: e.target.value })}
-                    className="sm:col-span-3 rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-xs"
+                    className="sm:col-span-2 rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-xs"
                   />
                   <input
                     type="text"
@@ -501,7 +534,9 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({
                 </td>
                 <td className="px-4 py-3 text-zinc-600">{p.category}</td>
                 <td className="px-4 py-3 text-right font-mono font-semibold tabular-nums text-zinc-900">
-                  ${p.basePrice.toFixed(2)}
+                  {p.maxBasePrice && p.maxBasePrice > p.basePrice
+                    ? `$${p.basePrice.toFixed(0)}–$${p.maxBasePrice.toFixed(0)}`
+                    : `$${p.basePrice.toFixed(0)}`}
                 </td>
                 <td className="px-4 py-3 font-mono text-xs text-zinc-600 tabular-nums">
                   {p.variants.length} option(s)

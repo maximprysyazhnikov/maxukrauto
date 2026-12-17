@@ -2,6 +2,7 @@ export interface ProductVariant {
   id: string;
   label: string;
   price: number;
+  maxPrice?: number;
   turnaround: string;
   sku?: string;
 }
@@ -12,6 +13,7 @@ export interface Product {
   name: string;
   category: string;
   basePrice: number;
+  maxBasePrice?: number;
   turnaround: string;
   inStock: boolean;
   badgeText: string;
@@ -84,6 +86,7 @@ export interface SiteContent {
   footerInstagram: string;
   footerTagline: string;
   footerWarrantyNote: string;
+  pricingRangeNote: string;
   trackerTitle: string;
   trackerSubtitle: string;
 }
@@ -136,9 +139,15 @@ export type CustomQuoteStatus =
 
 export interface CustomQuoteEstimate {
   partsEstimate: number;
+  partsMinEstimate: number;
+  partsMaxEstimate: number;
   laborEstimate: number;
+  laborMinEstimate: number;
+  laborMaxEstimate: number;
   dispatchFee: number;
   totalEstimate: number;
+  totalMinEstimate: number;
+  totalMaxEstimate: number;
   estimatedTurnaround: string;
 }
 

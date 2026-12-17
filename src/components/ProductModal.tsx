@@ -39,8 +39,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   const activeVariant =
     product.variants.find((v) => v.id === selectedVariantId) ?? product.variants[0];
   const unitPrice = activeVariant ? activeVariant.price : product.basePrice;
+  const unitMaxPrice = activeVariant
+    ? activeVariant.maxPrice ?? activeVariant.price
+    : product.maxBasePrice ?? product.basePrice;
+  const hasRange = unitMaxPrice > unitPrice;
   const turnaround = activeVariant ? activeVariant.turnaround : product.turnaround;
   const totalPrice = unitPrice * quantity;
+  const totalMaxPrice = unitMaxPrice * quantity;
 
   return (
     <div
@@ -122,13 +127,20 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 {product.name}
               </h2>
 
-              <div className="mt-4 flex items-baseline gap-3">
-                <span className="font-mono text-2xl font-semibold text-zinc-950 tabular-nums">
-                  ${unitPrice.toFixed(2)}
-                </span>
-                <span className="text-xs text-zinc-500">
-                  {product.inStock ? 'Available for mobile dispatch' : 'Currently out of stock'}
-                </span>
+              <div className="mt-4">
+                <div className="flex flex-wrap items-baseline gap-3">
+                  <span className="font-mono text-2xl font-semibold text-zinc-950 tabular-nums">
+                    {hasRange
+                      ? `Est. $${unitPrice.toFixed(0)} – $${unitMaxPrice.toFixed(0)}`
+                      : `Est. $${unitPrice.toFixed(0)}`}
+                  </span>
+                  <span className="text-xs text-zinc-500">
+                    {product.inStock ? 'Available for mobile dispatch' : 'Currently out of stock'}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs text-zinc-500">
+                  Estimated range for typical vehicles · Exact final price confirmed after on-site diagnostics.
+                </p>
               </div>
 
               <p className="mt-4 text-sm leading-relaxed text-zinc-600">
@@ -144,6 +156,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   <div className="mt-2.5 space-y-2">
                     {product.variants.map((variant) => {
                       const active = variant.id === activeVariant?.id;
+                      const vMax = variant.maxPrice ?? variant.price;
                       return (
                         <button
                           key={variant.id}
@@ -160,7 +173,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                             <div className="mt-0.5 text-xs text-zinc-500">{variant.turnaround}</div>
                           </div>
                           <span className="font-mono text-sm font-semibold text-zinc-900 tabular-nums shrink-0">
-                            ${variant.price.toFixed(2)}
+                            {vMax > variant.price
+                              ? `$${variant.price.toFixed(0)} – $${vMax.toFixed(0)}`
+                              : `$${variant.price.toFixed(0)}`}
                           </span>
                         </button>
                       );
@@ -204,7 +219,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   className="flex-1 rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-zinc-300 cursor-pointer whitespace-nowrap"
                 >
                   {product.inStock
-                    ? `Add to Cart · $${totalPrice.toFixed(2)}`
+                    ? hasRange
+                      ? `Book Slot · Est. $${totalPrice.toFixed(0)}–$${totalMaxPrice.toFixed(0)}`
+                      : `Book Slot · Est. $${totalPrice.toFixed(0)}`
                     : 'Currently Unavailable'}
                 </button>
               </div>

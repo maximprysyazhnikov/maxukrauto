@@ -42,6 +42,8 @@ export const CustomCalculator: React.FC<CustomCalculatorProps> = ({
   const [submittedQuote, setSubmittedQuote] = useState<{
     quoteNumber: string;
     estimatedTotal: number;
+    totalMinEstimate?: number;
+    totalMaxEstimate?: number;
     estimatedTurnaround: string;
   } | null>(null);
 
@@ -263,19 +265,23 @@ export const CustomCalculator: React.FC<CustomCalculatorProps> = ({
                 <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
                   <div>
                     <dt className="text-xs text-zinc-500">Parts & Materials</dt>
-                    <dd className="mt-1 font-mono text-base font-semibold text-zinc-900 tabular-nums">
-                      ${estimate ? estimate.partsEstimate.toFixed(0) : '—'}
+                    <dd className="mt-1 font-mono text-sm font-semibold text-zinc-900 tabular-nums">
+                      {estimate
+                        ? `$${estimate.partsMinEstimate.toFixed(0)}–$${estimate.partsMaxEstimate.toFixed(0)}`
+                        : '—'}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-xs text-zinc-500">Mobile Labor</dt>
-                    <dd className="mt-1 font-mono text-base font-semibold text-zinc-900 tabular-nums">
-                      ${estimate ? estimate.laborEstimate.toFixed(0) : '—'}
+                    <dd className="mt-1 font-mono text-sm font-semibold text-zinc-900 tabular-nums">
+                      {estimate
+                        ? `$${estimate.laborMinEstimate.toFixed(0)}–$${estimate.laborMaxEstimate.toFixed(0)}`
+                        : '—'}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-xs text-zinc-500">Travel Dispatch</dt>
-                    <dd className="mt-1 font-mono text-base font-semibold text-zinc-900 tabular-nums">
+                    <dd className="mt-1 font-mono text-sm font-semibold text-zinc-900 tabular-nums">
                       {estimate
                         ? estimate.dispatchFee === 0
                           ? 'Free'
@@ -284,12 +290,18 @@ export const CustomCalculator: React.FC<CustomCalculatorProps> = ({
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-medium text-blue-700">Estimated Total</dt>
-                    <dd className="mt-1 font-mono text-xl font-bold text-zinc-950 tabular-nums">
-                      ${estimate ? estimate.totalEstimate.toFixed(0) : '—'}
+                    <dt className="text-xs font-medium text-blue-700">Estimated Range</dt>
+                    <dd className="mt-1 font-mono text-lg font-bold text-zinc-950 tabular-nums">
+                      {estimate
+                        ? `$${estimate.totalMinEstimate.toFixed(0)}–$${estimate.totalMaxEstimate.toFixed(0)}`
+                        : '—'}
                     </dd>
                   </div>
                 </dl>
+
+                <p className="mt-4 border-t border-zinc-100 pt-3 text-xs text-zinc-500">
+                  {content.pricingRangeNote}
+                </p>
               </div>
             </div>
           </div>
@@ -310,15 +322,21 @@ export const CustomCalculator: React.FC<CustomCalculatorProps> = ({
                 </p>
                 <div className="mt-5 rounded-xl border border-zinc-200 bg-[#F7F6F2] p-4 space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-zinc-600">Estimated Total</span>
+                    <span className="text-zinc-600">Estimated Range</span>
                     <span className="font-mono font-semibold tabular-nums">
-                      ${submittedQuote.estimatedTotal.toFixed(2)}
+                      {submittedQuote.totalMinEstimate != null &&
+                      submittedQuote.totalMaxEstimate != null
+                        ? `$${submittedQuote.totalMinEstimate.toFixed(0)} – $${submittedQuote.totalMaxEstimate.toFixed(0)}`
+                        : `$${submittedQuote.estimatedTotal.toFixed(0)}`}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-zinc-600">Estimated Window</span>
                     <span className="text-zinc-900">{submittedQuote.estimatedTurnaround}</span>
                   </div>
+                  <p className="pt-1 text-[11px] text-zinc-500">
+                    Exact final pricing is confirmed after on-site diagnostics.
+                  </p>
                 </div>
                 <button
                   type="button"

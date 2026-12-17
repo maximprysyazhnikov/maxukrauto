@@ -62,23 +62,31 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       const variant =
         product.variants.find((v) => v.id === item.variantId) ?? product.variants[0];
       const unitPrice = variant ? variant.price : product.basePrice;
+      const unitMaxPrice = variant
+        ? variant.maxPrice ?? variant.price
+        : product.maxBasePrice ?? product.basePrice;
       const variantLabel = variant ? variant.label : 'Standard';
       return {
         ...item,
         product,
         variantLabel,
         unitPrice,
+        unitMaxPrice,
         lineTotal: unitPrice * item.quantity,
+        lineMaxTotal: unitMaxPrice * item.quantity,
       };
     })
     .filter((x): x is NonNullable<typeof x> => x !== null);
 
   const subtotal = resolvedLines.reduce((acc, l) => acc + l.lineTotal, 0);
+  const maxSubtotal = resolvedLines.reduce((acc, l) => acc + l.lineMaxTotal, 0);
   const threshold = Number(content.freeShippingThreshold) || 0;
   const flatFee = Number(content.flatShippingFee) || 0;
   const freeQualified = threshold > 0 && subtotal >= threshold;
   const deliveryFee = resolvedLines.length === 0 ? 0 : freeQualified ? 0 : flatFee;
   const total = subtotal + deliveryFee;
+  const maxTotal = maxSubtotal + deliveryFee;
+  const hasRange = maxTotal > total;
   const remainingForFree = Math.max(0, threshold - subtotal);
 
   const handleCheckout = async (e: React.FormEvent) => {
@@ -288,7 +296,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         </div>
 
                         <span className="font-mono text-sm font-semibold text-zinc-950 tabular-nums">
-                          ${line.lineTotal.toFixed(2)}
+                          {line.lineMaxTotal > line.lineTotal
+                            ? `Est. $${line.lineTotal.toFixed(0)}–$${line.lineMaxTotal.toFixed(0)}`
+                            : `$${line.lineTotal.toFixed(0)}`}
                         </span>
                       </div>
                     </div>
@@ -299,9 +309,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               {/* Totals Summary */}
               <div className="rounded-xl border border-zinc-200 bg-[#F7F6F2] p-4 space-y-2 text-sm">
                 <div className="flex justify-between text-zinc-600">
-                  <span>Subtotal</span>
+                  <span>Estimated Subtotal</span>
                   <span className="font-mono font-medium text-zinc-900 tabular-nums">
-                    ${subtotal.toFixed(2)}
+                    {maxSubtotal > subtotal
+                      ? `$${subtotal.toFixed(0)} – $${maxSubtotal.toFixed(0)}`
+                      : `$${subtotal.toFixed(2)}`}
                   </span>
                 </div>
                 <div className="flex justify-between text-zinc-600">
@@ -311,9 +323,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   </span>
                 </div>
                 <div className="flex justify-between border-t border-zinc-300 pt-2 text-base font-bold text-zinc-950">
-                  <span>Total</span>
-                  <span className="font-mono tabular-nums">${total.toFixed(2)}</span>
+                  <span>Estimated Range</span>
+                  <span className="font-mono tabular-nums">
+                    {hasRange
+                      ? `$${total.toFixed(0)} – $${maxTotal.toFixed(0)}`
+                      : `$${total.toFixed(2)}`}
+                  </span>
                 </div>
+                <p className="pt-1 text-[11px] leading-relaxed text-zinc-500">
+                  {content.pricingRangeNote}
+                </p>
               </div>
 
               {/* Checkout Form */}

@@ -47,6 +47,7 @@ export function initDb(): void {
       name TEXT NOT NULL,
       category TEXT NOT NULL,
       base_price REAL NOT NULL,
+      max_base_price REAL,
       turnaround TEXT NOT NULL,
       in_stock INTEGER NOT NULL DEFAULT 1,
       badge_text TEXT NOT NULL DEFAULT '',
@@ -118,9 +119,29 @@ export function initDb(): void {
     );
   `);
 
+  try {
+    db.exec('ALTER TABLE products ADD COLUMN max_base_price REAL');
+  } catch {
+    // Column already exists
+  }
+
   const productCountRow = db.prepare('SELECT COUNT(*) AS cnt FROM products').get() as { cnt: number };
   if (productCountRow.cnt === 0) {
     seedDefaultProducts();
+  } else {
+    // Ensure default starter items carry updated min-max range metadata if missing
+    for (const def of DEFAULT_PRODUCTS) {
+      const existing = db.prepare('SELECT max_base_price, variants_json FROM products WHERE id = ?').get(def.id) as
+        | { max_base_price: number | null; variants_json: string }
+        | undefined;
+      if (existing && (existing.max_base_price == null || !existing.variants_json.includes('"maxPrice"'))) {
+        db.prepare('UPDATE products SET max_base_price = ?, variants_json = ? WHERE id = ?').run(
+          def.maxBasePrice ?? null,
+          JSON.stringify(def.variants),
+          def.id
+        );
+      }
+    }
   }
 
   const contentRow = db.prepare("SELECT key FROM site_content WHERE key = 'main'").get();
@@ -156,10 +177,10 @@ export function seedDefaultProducts(): void {
   const now = new Date().toISOString();
   const stmt = db.prepare(`
     INSERT INTO products (
-      id, slug, name, category, base_price, turnaround, in_stock, badge_text,
+      id, slug, name, category, base_price, max_base_price, turnaround, in_stock, badge_text,
       short_description, full_description, specs_json, image_url, variants_json,
       sort_order, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
   for (const item of DEFAULT_PRODUCTS) {
     stmt.run(
@@ -168,6 +189,7 @@ export function seedDefaultProducts(): void {
       item.name,
       item.category,
       item.basePrice,
+      item.maxBasePrice ?? null,
       item.turnaround,
       item.inStock ? 1 : 0,
       item.badgeText,
@@ -207,6 +229,7 @@ function mapProductRow(row: Record<string, unknown>): Product {
     name: String(row.name),
     category: String(row.category),
     basePrice: Number(row.base_price),
+    maxBasePrice: row.max_base_price != null ? Number(row.max_base_price) : undefined,
     turnaround: String(row.turnaround),
     inStock: Boolean(row.in_stock),
     badgeText: String(row.badge_text || ''),
@@ -240,7 +263,7 @@ export function upsertProduct(product: Omit<Product, 'updatedAt'>): Product {
   if (existing) {
     db.prepare(`
       UPDATE products SET
-        slug = ?, name = ?, category = ?, base_price = ?, turnaround = ?,
+        slug = ?, name = ?, category = ?, base_price = ?, max_base_price = ?, turnaround = ?,
         in_stock = ?, badge_text = ?, short_description = ?, full_description = ?,
         specs_json = ?, image_url = ?, variants_json = ?, sort_order = ?, updated_at = ?
       WHERE id = ?
@@ -249,6 +272,7 @@ export function upsertProduct(product: Omit<Product, 'updatedAt'>): Product {
       product.name,
       product.category,
       product.basePrice,
+      product.maxBasePrice ?? null,
       product.turnaround,
       product.inStock ? 1 : 0,
       product.badgeText,
@@ -264,16 +288,17 @@ export function upsertProduct(product: Omit<Product, 'updatedAt'>): Product {
   } else {
     db.prepare(`
       INSERT INTO products (
-        id, slug, name, category, base_price, turnaround, in_stock, badge_text,
+        id, slug, name, category, base_price, max_base_price, turnaround, in_stock, badge_text,
         short_description, full_description, specs_json, image_url, variants_json,
         sort_order, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
       product.id,
       product.slug,
       product.name,
       product.category,
       product.basePrice,
+      product.maxBasePrice ?? null,
       product.turnaround,
       product.inStock ? 1 : 0,
       product.badgeText,

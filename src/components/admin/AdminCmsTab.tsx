@@ -333,9 +333,9 @@ export const AdminCmsTab: React.FC<AdminCmsTabProps> = ({
         </div>
       </div>
 
-      {/* 3 Process Steps & Testimonial */}
+      {/* 3 Process Steps */}
       <div className="rounded-xl border border-zinc-200 bg-white p-6 space-y-4">
-        <h3 className="font-display text-sm font-bold text-zinc-950">3 Process Steps & Testimonial</h3>
+        <h3 className="font-display text-sm font-bold text-zinc-950">3 Process Steps</h3>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
             <label className="block text-xs font-medium text-zinc-600">Process Heading</label>
@@ -382,41 +382,6 @@ export const AdminCmsTab: React.FC<AdminCmsTabProps> = ({
               />
             </div>
           ))}
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 border-t border-zinc-100 pt-4 md:grid-cols-2">
-          <div>
-            <label className="block text-xs font-medium text-zinc-600">Testimonial Quote</label>
-            <textarea
-              rows={3}
-              value={draft.testimonialQuote}
-              onChange={(e) => setDraft({ ...draft, testimonialQuote: e.target.value })}
-              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-1.5 text-sm"
-            />
-          </div>
-          <div className="space-y-2">
-            <input
-              type="text"
-              placeholder="Author Name"
-              value={draft.testimonialAuthor}
-              onChange={(e) => setDraft({ ...draft, testimonialAuthor: e.target.value })}
-              className="w-full rounded-lg border border-zinc-300 px-3 py-1.5 text-sm"
-            />
-            <input
-              type="text"
-              placeholder="Role / Vehicle"
-              value={draft.testimonialRole}
-              onChange={(e) => setDraft({ ...draft, testimonialRole: e.target.value })}
-              className="w-full rounded-lg border border-zinc-300 px-3 py-1.5 text-sm"
-            />
-            <input
-              type="text"
-              placeholder="Outcome"
-              value={draft.testimonialOutcome}
-              onChange={(e) => setDraft({ ...draft, testimonialOutcome: e.target.value })}
-              className="w-full rounded-lg border border-zinc-300 px-3 py-1.5 text-sm"
-            />
-          </div>
         </div>
       </div>
 
@@ -477,6 +442,17 @@ export const AdminCmsTab: React.FC<AdminCmsTabProps> = ({
               type="text"
               value={draft.calculatorSubtitle}
               onChange={(e) => setDraft({ ...draft, calculatorSubtitle: e.target.value })}
+              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-1.5 text-sm"
+            />
+          </div>
+          <div className="md:col-span-2">
+            <label className="block text-xs font-medium text-zinc-600">
+              Estimated Range / Post-Diagnostics Disclaimer
+            </label>
+            <input
+              type="text"
+              value={draft.pricingRangeNote}
+              onChange={(e) => setDraft({ ...draft, pricingRangeNote: e.target.value })}
               className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-1.5 text-sm"
             />
           </div>

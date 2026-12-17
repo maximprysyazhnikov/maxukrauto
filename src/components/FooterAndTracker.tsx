@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Clock, Instagram, Mail, MapPin, Phone, Search } from 'lucide-react';
 import type { OrderStatus, SiteContent } from '../types';
 import { formatInstagramHref, formatUsPhoneLabel, formatUsTelHref } from '../utils/contactLinks';
+import { BrandLogo } from './BrandLogo';
 
 interface FooterAndTrackerProps {
   content: SiteContent;
@@ -64,10 +65,8 @@ export const FooterAndTracker: React.FC<FooterAndTrackerProps> = ({ content }) =
           {/* Left: Brand & Contact Info */}
           <div className="lg:col-span-6 space-y-6">
             <div>
-              <div className="font-display text-2xl font-extrabold tracking-tight text-white">
-                {content.brandName}
-              </div>
-              <p className="mt-1.5 text-sm font-medium text-blue-400">{content.footerTagline}</p>
+              <BrandLogo brandName={content.brandName} size="lg" surface="dark" />
+              <p className="mt-2.5 text-sm font-medium text-blue-400">{content.footerTagline}</p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 text-sm text-zinc-300">

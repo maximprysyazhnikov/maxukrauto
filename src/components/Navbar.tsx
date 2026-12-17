@@ -2,6 +2,7 @@ import React from 'react';
 import { Moon, ShoppingBag, Sun } from 'lucide-react';
 import type { SiteContent } from '../types';
 import type { SiteTheme } from '../App';
+import { BrandLogo } from './BrandLogo';
 
 interface NavbarProps {
   content: SiteContent;
@@ -23,12 +24,12 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200/80 dark:border-slate-800/80 bg-[#F7F6F2]/95 dark:bg-[#070B14]/95 backdrop-blur-md transition-colors">
       <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 sm:gap-8 px-4 py-2.5 sm:py-3.5 [@media(max-height:520px)]:py-1.5 sm:px-6 lg:px-8">
-        {/* Zone 1: Single text element wordmark */}
+        {/* Zone 1: Custom automotive emblem + wordmark */}
         <a
           href="#top"
-          className="font-display text-lg [@media(max-height:520px)]:text-base font-extrabold tracking-tight text-zinc-950 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          className="whitespace-nowrap shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
         >
-          {content.brandName}
+          <BrandLogo brandName={content.brandName} size="md" />
         </a>
 
         {/* Zone 2: Concise single-line navigation links */}
